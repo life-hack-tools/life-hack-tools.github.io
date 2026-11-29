@@ -801,6 +801,15 @@ await check('Gigful requires its own key and labels support requests correctly',
   eq(denied.status, 401, 'unconfigured key fails closed');
 });
 
+await check('Honabi requires its own key and labels support requests correctly', async () => {
+  const enabled = { ...env, APP_KEY_HONABI: 'honabi-test-only-key' };
+  const result = await worker.fetch(appPost({ ...appValid, app: 'honabi' }, { key: 'honabi-test-only-key' }), enabled);
+  eq(result.status, 200, 'own app key accepted');
+  has(JSON.stringify(posts[0].body), 'ほなび', 'human-readable app name');
+  const denied = await worker.fetch(appPost({ ...appValid, app: 'honabi' }, { key: 'honabi-test-only-key' }), env);
+  eq(denied.status, 401, 'unconfigured key fails closed');
+});
+
 console.error = realConsoleError;
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);
