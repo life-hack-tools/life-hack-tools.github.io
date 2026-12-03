@@ -59,7 +59,7 @@
   </div>
   <div class="content">
     <h1>Chính sách quyền riêng tư</h1>
-    <span class="updated">Cập nhật lần cuối: 29 tháng 11 năm 2026</span>
+    <span class="updated">Cập nhật lần cuối: 3 tháng 12 năm 2026</span>
     <p class="intro">Chính sách này mô tả cách Life Hack Tools (&ldquo;chúng tôi&rdquo;) xử lý thông tin của bạn trong Taali: Phát nhạc tập nhảy (&ldquo;Ứng dụng&rdquo;). Ứng dụng không cần tài khoản, không thu thập thông tin cá nhân (trừ nội dung bạn chủ động gửi qua biểu mẫu liên hệ trong ứng dụng) và không có SDK quảng cáo, theo dõi hay phân tích.</p>
     <div class="policy-section fade-in">
       <h2><span class="num">01</span>Nguyên tắc cơ bản</h2>
@@ -116,7 +116,6 @@
       <h2><span class="num">09</span>Liên hệ trong ứng dụng</h2>
       <p>Khi bạn gửi tin nhắn từ mục "Liên hệ" trong ứng dụng, nội dung tin nhắn, địa chỉ email (tùy chọn), phiên bản ứng dụng, loại hệ điều hành và tên mẫu thiết bị sẽ được gửi đến máy chủ liên hệ của chúng tôi (Cloudflare Workers) và thông báo tới công cụ làm việc của nhóm. Chúng tôi chỉ dùng để phản hồi và điều tra sự cố, không dùng cho quảng cáo hay theo dõi. Địa chỉ email là tùy chọn. Nội dung liên hệ được lưu trong thời gian cần thiết để phản hồi và điều tra. Chúng tôi sẽ xóa địa chỉ email và nội dung tin nhắn của bạn khi bạn yêu cầu; vui lòng dùng biểu mẫu liên hệ.</p>
     </div>
-    <!-- UNVERIFIED(要確認): CAIO 調査（life-hack-tools/taali#133、2026-11-29）で、Sentry のパンくずの通信 URL に検索語が入ること、クラッシュが無くても起動ごとにセッション情報を送ることを確認済み。本節の「検索語は付けません」「クラッシュしたときなどに」はこれと食い違うが、アプリ側で直すか CEO 判断待ちのため未修正。クラッシュ報告にファイル名・曲名が混ざらないことは未確認。保存期間は根拠が無いので日数を書かないこと。 -->
     <div class="policy-section fade-in">
       <h2><span class="num">10</span>Chẩn đoán và phân tích</h2>
       <p>Khi ứng dụng bị treo hoặc gặp lỗi, chúng tôi gửi các thông tin sau đến dịch vụ giám sát lỗi Sentry (Functional Software, Inc.) để điều tra nguyên nhân.</p>
@@ -126,7 +125,7 @@
         <li>ID cài đặt được tạo ngẫu nhiên cho từng thiết bị (không gắn với họ tên, địa chỉ email hay thông tin tương tự)</li>
         <li>Nhật ký ngay trước khi xảy ra lỗi (URL của các kết nối mạng gần nhất, việc chuyển màn hình, các lần chạm và loại kết nối mạng)</li>
       </ul>
-      <p>Chúng tôi không đính kèm từ khóa tìm kiếm, nội dung danh sách, họ tên hay địa chỉ email. Thông tin gửi đến Sentry chỉ được lưu trong thời gian cần thiết để điều tra nguyên nhân. Ứng dụng không có phân tích mức sử dụng hay cơ chế quảng cáo.</p>
+      <p>Chúng tôi không đính kèm từ khóa tìm kiếm, nội dung danh sách, họ tên hay địa chỉ email. Từ iOS 1.1.3 (build 14), chúng tôi lọc từ khóa tìm kiếm khỏi nhật ký kết nối gửi đến Sentry và tắt việc tự động gửi thông tin phiên khi mở ứng dụng. Các phiên bản iOS trước đó có thể đưa từ khóa vào URL kết nối và gửi thông tin phiên khi mở ứng dụng. Thông tin gửi đến Sentry chỉ được lưu trong thời gian cần thiết để điều tra nguyên nhân. Ứng dụng không có phân tích mức sử dụng hay cơ chế quảng cáo.</p>
     </div>
     <div class="policy-section fade-in">
       <h2><span class="num">11</span>Quyền truy cập</h2>
