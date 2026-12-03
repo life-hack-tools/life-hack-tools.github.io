@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Taali: Phát nhạc tập nhảy - Life Hack Tools</title>
-  <meta name="description" content="Trình phát dành cho đội nhảy: chỉ phát, lặp và ghép medley đoạn cần tập, có nút bài trước/bài sau tiện lợi và đổi tốc độ. Dùng được với bài hát trên YouTube.">
-  <meta property="og:title" content="Taali: Phát nhạc tập nhảy - Life Hack Tools">
-  <meta property="og:description" content="Chỉ tập đoạn điệp khúc hoặc nối nhiều bài. Lặp, đổi tốc độ và medley ảo.">
+  <title>Taali: Theo ý bạn, chứ không theo bài hát. - Life Hack Tools</title>
+  <meta name="description" content="Chỉ phát đoạn bạn muốn, theo thứ tự bạn muốn. Đặt điểm bắt đầu và kết thúc cho từng bài, rồi phát lặp hoặc phát medley, có nút bài trước/bài sau tiện lợi và đổi tốc độ. Dùng để tập nhảy, hát hay chơi nhạc cụ. Dùng được với video YouTube (phát nguyên bằng trình phát chính thức, không tải xuống) và tệp âm thanh trên điện thoại (chế độ tệp).">
+  <meta property="og:title" content="Taali: Theo ý bạn, chứ không theo bài hát. - Life Hack Tools">
+  <meta property="og:description" content="Chỉ phát đoạn bạn muốn, theo thứ tự bạn muốn. Lặp, đổi tốc độ và medley, với video YouTube và tệp âm thanh trên điện thoại.">
   <meta property="og:image" content="https://lh.tools/assets/ogp/taali.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -17,9 +17,6 @@
   <meta name="twitter:site" content="@LifeHackToolz">
   <meta name="twitter:image" content="https://lh.tools/assets/ogp/taali.png">
   <link rel="canonical" href="https://lh.tools/vi/apps/taali/">
-  <link rel="icon" href="/assets/favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <link rel="alternate" hreflang="ja" href="https://lh.tools/apps/taali/">
   <link rel="alternate" hreflang="en" href="https://lh.tools/en/apps/taali/">
   <link rel="alternate" hreflang="vi" href="https://lh.tools/vi/apps/taali/">
@@ -70,8 +67,9 @@
     }
     @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
     .hero h1 { font-size: clamp(36px, 8vw, 56px); font-weight: 800; letter-spacing: -1px; margin-bottom: 12px; position: relative; }
+    .hero .tagline { font-size: clamp(24px, 5.5vw, 34px); font-weight: 800; color: #f0f0f0; line-height: 1.35; margin-bottom: 12px; position: relative; }
     .hero .subtitle { font-size: clamp(16px, 3vw, 20px); color: #888; margin-bottom: 40px; position: relative; }
-    .cta { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; align-items: center; position: relative; }
+    .cta { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; align-items: flex-start; position: relative; }
     .cta a { transition: opacity 0.2s; }
     .cta a:hover { opacity: 0.8; }
     .cta img { height: 50px; }
@@ -83,9 +81,10 @@
       display: inline-flex; flex-direction: column; align-items: center; gap: 8px;
     }
     .coming-soon .badges { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+    /* 片方だけ配信中: 仮のボタンは App Store バッジと同じ 150x50 にし、上端をそろえる（注記は仮のボタンの下） */
     .badge-placeholder {
-      display: inline-flex; align-items: center; gap: 8px;
-      height: 50px; padding: 0 20px; border-radius: 10px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      width: 150px; height: 50px; padding: 0 12px; border-radius: 10px;
       background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
       color: #aaa; font-size: 13px; font-weight: 600;
     }
@@ -155,13 +154,29 @@
     .about-note { font-size: 13px; color: #666; margin-top: 24px; line-height: 1.7; }
     .feature-icon { color: #e8742a; }
     .feature-icon svg { width: 32px; height: 32px; display: block; }
+      /* hero-layout: 動画があるときは PC 幅で左に文字、右に動画。スマホ幅はボタンの下に動画（Pitto と同じ） */
+    .hero-inner { position: relative; width: 100%; max-width: 960px; display: flex; flex-direction: column; align-items: center; }
+    .hero-text { display: flex; flex-direction: column; align-items: center; }
+    .hero-video { width: min(78%, 280px); margin-top: 40px; }
+    .hero-video video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 20px; border: 1px solid rgba(255,255,255,0.08); background: #111; box-shadow: 0 16px 40px rgba(0,0,0,0.4); }
+    .hero-video p { font-size: 12px; color: #888; text-align: center; margin-top: 10px; line-height: 1.6; }
+    .hero-video p.credit { font-size: 11px; color: #666; margin-top: 4px; }
+    @media (min-width: 900px) {
+      .hero-inner.has-video { display: grid; grid-template-columns: 1fr 280px; gap: 64px; align-items: center; }
+      .hero-inner.has-video .hero-text { align-items: flex-start; text-align: left; }
+      .hero-inner.has-video .cta { justify-content: flex-start; }
+      .hero-inner.has-video .hero-video { width: 100%; margin-top: 0; }
+    }
   </style>
   <noscript><style>.fade-in{opacity:1!important;transform:none!important}</style></noscript>
   <style>@media(prefers-reduced-motion:reduce){.fade-in{opacity:1!important;transform:none!important;transition:none!important}*{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}</style>
+  <link rel="icon" href="/assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 </head>
 <body>
   <div class="nav">
-    <a href="/">&larr; LHTz</a>
+    <a href="/"><span aria-hidden="true">&larr;</span><img src="/assets/brand/lhtz-wordmark-dark.svg" alt="LHTz" width="53" height="30" style="margin-left:10px"></a>
     <div class="lang-switch">
       <a href="/apps/taali/">JA</a>
       <a href="/en/apps/taali/">EN</a>
@@ -170,27 +185,37 @@
   </div>
 
   <div class="hero">
-    <img src="/assets/icon-taali.png" alt="Taali" class="hero-icon">
-    <h1>Taali</h1>
-    <p class="subtitle">Cue, lặp và ghép bài cho đội nhảy</p>
-    <div class="cta">
-      <div class="coming-soon">
-        <div class="badges">
-          <span class="badge-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>App Store</span>
-          <span class="badge-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>Google Play</span>
+    <div class="hero-inner has-video">
+      <div class="hero-text">
+        <img src="/assets/icon-taali.png" alt="Taali" class="hero-icon">
+        <h1>Taali</h1>
+        <p class="tagline">Theo ý bạn, chứ không theo bài hát.</p>
+        <p class="subtitle">Chỉ phát đoạn bạn muốn, theo thứ tự bạn muốn.</p>
+        <div class="cta">
+          <a href="/go/taali/app-store/" rel="nofollow"><img src="/assets/app-store-badge.svg" alt="Tải trên App Store"></a>
+          <div class="store-soon">
+            <span class="badge-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>Google Play</span>
+            <span class="note">Bản Android sắp ra mắt</span>
+          </div>
         </div>
-        <span class="note">Sắp ra mắt</span>
+      </div>
+      <div class="hero-video">
+        <video controls playsinline muted preload="none" width="720" height="1280" poster="/assets/taali/howto-vi-vertical-poster.webp" aria-label="Video hướng dẫn (không có tiếng)">
+          <source src="/assets/taali/howto-vi-vertical.mp4" type="video/mp4">
+        </video>
+        <p>Video hướng dẫn (không có tiếng)</p>
+        <p class="credit">Hình ảnh: phim mở của Blender Foundation / Blender Studio (CC BY)</p>
       </div>
     </div>
   </div>
 
   <div class="section fade-in">
     <div class="section-title">About</div>
-    <h2>Buổi tập<br>không bị ngắt quãng.</h2>
+    <h2>Chỉ đoạn bạn muốn,<br>theo thứ tự bạn muốn.</h2>
     <p>
-      Bỏ qua đoạn dạo đầu dài, bắt đầu ngay chỗ điệu nhảy bắt đầu. Lặp lại đúng đoạn điệp khúc. Nối vài bài thành medley cho buổi biểu diễn. Taali giúp buổi tập của đội nhảy bớt phiền toái. Tìm bài hát theo tên hoặc dán URL YouTube. Không cần tài khoản.
+      Bỏ qua đoạn dạo đầu dài, bắt đầu từ chỗ bạn muốn. Lặp lại đúng đoạn điệp khúc. Nối vài bài và phát theo thứ tự bạn đặt. Taali không bắt bạn chạy theo bài hát, mà phát bài hát theo kế hoạch của bạn. Dùng để tập nhảy, hát hay chơi nhạc cụ. Dùng được với video YouTube (phát nguyên bằng trình phát YouTube chính thức, không tải xuống) và tệp âm thanh trên điện thoại (chế độ tệp). Với YouTube, chỉ cần tìm theo tên bài hoặc dán URL. Không cần tài khoản.
     </p>
-    <p class="about-note">* Cần kết nối internet. Bài hát phát bằng trình phát YouTube chính thức nên video không cho phép phát nhúng sẽ không phát được.</p>
+    <p class="about-note">* Chế độ YouTube cần kết nối internet. Bài hát phát bằng trình phát YouTube chính thức nên video không cho phép phát nhúng sẽ không phát được. Chế độ tệp cũng có thể thực hiện một yêu cầu mạng nhỏ để kiểm tra kết nối.</p>
   </div>
 
   <div class="section fade-in">
@@ -201,13 +226,13 @@
         <div class="step-num">1</div>
         <div class="step-body">
           <h3>Tìm và thêm bài hát</h3>
-          <p>Tìm theo tên hoặc dán URL YouTube để thêm.</p>
+          <p>Tìm theo tên hoặc dán URL YouTube để thêm. Ở chế độ tệp, hãy chọn tệp âm thanh có sẵn trên thiết bị.</p>
         </div>
       </div>
       <div class="step-card">
         <div class="step-num">2</div>
         <div class="step-body">
-          <h3>Chọn đoạn cần tập</h3>
+          <h3>Chọn đoạn cần phát</h3>
           <p>Kéo thanh, nghe thử rồi nhấn "Từ đây" / "Đến đây". Thanh phóng to giúp tinh chỉnh trong khoảng 10 giây.</p>
         </div>
       </div>
@@ -215,7 +240,7 @@
         <div class="step-num">3</div>
         <div class="step-body">
           <h3>Phát ngay</h3>
-          <p>Nhấn Phát là bắt đầu ngay từ vị trí đã chọn. Có thể phát medley ảo nhiều bài hoặc lặp lại.</p>
+          <p>Nhấn Phát là bắt đầu ngay từ vị trí đã chọn. Có thể phát medley nhiều bài hoặc lặp lại.</p>
         </div>
       </div>
     </div>
@@ -228,11 +253,11 @@
       <div class="feature-card">
         <span class="feature-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg></span>
         <h3>Bắt đầu và kết thúc từng bài</h3>
-        <p>Chỉ phát đoạn bạn muốn tập, bỏ qua đoạn dạo đầu dài.</p>
+        <p>Đặt điểm bắt đầu và kết thúc cho từng bài, chỉ phát đúng đoạn đó. Bỏ qua đoạn dạo đầu dài.</p>
       </div>
       <div class="feature-card">
         <span class="feature-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span>
-        <h3>Medley ảo</h3>
+        <h3>Medley</h3>
         <p>Phát liền nhiều bài và dễ dàng đổi thứ tự. Lặp một bài hoặc cả danh sách.</p>
       </div>
       <div class="feature-card">
@@ -248,36 +273,39 @@
       <div class="feature-card">
         <span class="feature-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span>
         <h3>Đổi tốc độ</h3>
-        <p>0.75x đến 1.0x mà không đổi cao độ, rất hợp để học bài nhảy mới.</p>
+        <p>0.75x đến 1.0x, khi bạn muốn tập chậm lại.</p>
       </div>
       <div class="feature-card">
         <span class="feature-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></svg></span>
         <h3>Chia sẻ danh sách</h3>
         <p>Chia sẻ liên kết qua LINE hoặc ứng dụng bất kỳ; bạn bè mở ra là có đúng thiết lập đó. Có thể chia sẻ bảng cue các bài và đoạn dưới dạng văn bản.</p>
       </div>
+      <div class="feature-card">
+        <span class="feature-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
+        <h3>Chế độ tệp</h3>
+        <p>Chọn tệp âm thanh có sẵn trên thiết bị rồi luyện tập với cùng đoạn, lặp, medley và đổi tốc độ, kèm dấu nhịp và căn theo đầu ô nhịp. Tệp không bị gửi ra khỏi thiết bị. Trên Android, thông báo đang phát giúp nhạc tiếp tục khi khóa màn hình.</p>
+      </div>
     </div>
-    <p class="about-note">Taali không lưu hay ghép âm thanh. Ứng dụng chỉ điều khiển vị trí phát của trình phát YouTube chính thức nên lượt xem vẫn được tính bình thường.</p>
+    <p class="about-note">Ở chế độ YouTube, Taali không lưu hay ghép âm thanh. Ứng dụng chỉ điều khiển vị trí phát của trình phát YouTube chính thức nên lượt xem vẫn được tính bình thường. Ở chế độ tệp, các tệp âm thanh bạn chọn chỉ nằm trên thiết bị và không bao giờ được tải lên. Chỉ dùng tệp bạn được phép phát. Chế độ tệp không hiển thị trình phát YouTube nên không có quảng cáo YouTube ở đó (ở chế độ YouTube, quảng cáo vẫn có thể xuất hiện dù có YouTube Premium).</p>
   </div>
 
   <div class="screenshots fade-in">
     <div class="section-title">Screenshots</div>
     <h2>Xem thử.</h2>
     <div class="screenshot-scroll">
-      <img src="/assets/taali/screenshots/vi/01-hero.webp" alt="Chỉ phát đoạn cần tập" loading="lazy">
+      <img src="/assets/taali/screenshots/vi/01-hero.webp" alt="Chỉ phát ngay đoạn bạn muốn" loading="lazy">
       <img src="/assets/taali/screenshots/vi/03-editor.webp" alt="Tinh chỉnh đoạn bằng thanh phóng to" loading="lazy">
-      <img src="/assets/taali/screenshots/vi/04-list.webp" alt="Danh sách medley ảo" loading="lazy">
+      <img src="/assets/taali/screenshots/vi/04-list.webp" alt="Danh sách medley" loading="lazy">
     </div>
   </div>
 
   <div class="footer-cta fade-in">
     <h2>Buổi tập, gọn gàng.</h2>
     <div class="cta">
-      <div class="coming-soon">
-        <div class="badges">
-          <span class="badge-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>App Store</span>
-          <span class="badge-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>Google Play</span>
-        </div>
-        <span class="note">Sắp ra mắt</span>
+      <a href="/go/taali/app-store/" rel="nofollow"><img src="/assets/app-store-badge.svg" alt="Tải trên App Store"></a>
+      <div class="store-soon">
+        <span class="badge-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>Google Play</span>
+        <span class="note">Bản Android sắp ra mắt</span>
       </div>
     </div>
   </div>

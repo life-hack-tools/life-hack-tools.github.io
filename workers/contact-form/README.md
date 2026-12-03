@@ -149,7 +149,7 @@ X-LHT-App-Key: <アプリごとのキー>
 ### 許可しているアプリ
 
 `batto` / `instantid` / `pitto` / `peckish` / `stockhome` / `mahjong-cho` /
-`word-diary` / `mugg` / `rete` / `life-calendar` / `todo-box` / `ruga` / `taali`
+`word-diary` / `mugg` / `rete` / `life-calendar` / `todo-box` / `ruga` / `taali` / `gigful` / `honabi`
 
 アプリを追加するときは `src/index.js` の `APPS` に slug と表示名を足し、キーを登録する。
 

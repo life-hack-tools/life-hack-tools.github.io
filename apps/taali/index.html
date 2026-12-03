@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Taali ダンス練習プレイヤー - Life Hack Tools</title>
-  <meta name="description" content="練習したい区間だけを、ループ・メドレー再生するダンスチーム向けプレイヤー。前へ／次へのかんたん操作、テンポ変更に対応。YouTubeの曲を使えます。">
-  <meta property="og:title" content="Taali ダンス練習プレイヤー - Life Hack Tools">
-  <meta property="og:description" content="サビだけ・数曲つなげて練習。ループ、テンポ変更、仮想メドレー。">
+  <title>Taali 曲の都合より、こっちの都合。 - Life Hack Tools</title>
+  <meta name="description" content="流したい所だけ、流したい順に。曲ごとに始まりと終わりを決めて、ループ・メドレー再生。前へ／次へのかんたん操作、テンポ変更に対応。ダンス・歌・楽器の練習に。YouTubeの動画（公式プレイヤーでそのまま再生、ダウンロードしない）と、スマホの音声ファイル（ファイルモード）で使えます。">
+  <meta property="og:title" content="Taali 曲の都合より、こっちの都合。 - Life Hack Tools">
+  <meta property="og:description" content="流したい所だけ、流したい順に。ループ、テンポ変更、メドレー。YouTubeの動画と、スマホの音声ファイルで使えます。">
   <meta property="og:image" content="https://lh.tools/assets/ogp/taali.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -17,9 +17,6 @@
   <meta name="twitter:site" content="@LifeHackToolz">
   <meta name="twitter:image" content="https://lh.tools/assets/ogp/taali.png">
   <link rel="canonical" href="https://lh.tools/apps/taali/">
-  <link rel="icon" href="/assets/favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <link rel="alternate" hreflang="ja" href="https://lh.tools/apps/taali/">
   <link rel="alternate" hreflang="en" href="https://lh.tools/en/apps/taali/">
   <link rel="alternate" hreflang="vi" href="https://lh.tools/vi/apps/taali/">
@@ -70,8 +67,9 @@
     }
     @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
     .hero h1 { font-size: clamp(36px, 8vw, 56px); font-weight: 800; letter-spacing: -1px; margin-bottom: 12px; position: relative; }
+    .hero .tagline { font-size: clamp(24px, 5.5vw, 34px); font-weight: 800; color: #f0f0f0; line-height: 1.35; margin-bottom: 12px; position: relative; }
     .hero .subtitle { font-size: clamp(16px, 3vw, 20px); color: #888; margin-bottom: 40px; position: relative; }
-    .cta { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; align-items: center; position: relative; }
+    .cta { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; align-items: flex-start; position: relative; }
     .cta a { transition: opacity 0.2s; }
     .cta a:hover { opacity: 0.8; }
     .cta img { height: 50px; }
@@ -83,9 +81,10 @@
       display: inline-flex; flex-direction: column; align-items: center; gap: 8px;
     }
     .coming-soon .badges { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+    /* 片方だけ配信中: 仮のボタンは App Store バッジと同じ 150x50 にし、上端をそろえる（注記は仮のボタンの下） */
     .badge-placeholder {
-      display: inline-flex; align-items: center; gap: 8px;
-      height: 50px; padding: 0 20px; border-radius: 10px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      width: 150px; height: 50px; padding: 0 12px; border-radius: 10px;
       background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
       color: #aaa; font-size: 13px; font-weight: 600;
     }
@@ -155,13 +154,29 @@
     .about-note { font-size: 13px; color: #666; margin-top: 24px; line-height: 1.7; }
     .feature-icon { color: #e8742a; }
     .feature-icon svg { width: 32px; height: 32px; display: block; }
+      /* hero-layout: 動画があるときは PC 幅で左に文字、右に動画。スマホ幅はボタンの下に動画（Pitto と同じ） */
+    .hero-inner { position: relative; width: 100%; max-width: 960px; display: flex; flex-direction: column; align-items: center; }
+    .hero-text { display: flex; flex-direction: column; align-items: center; }
+    .hero-video { width: min(78%, 280px); margin-top: 40px; }
+    .hero-video video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 20px; border: 1px solid rgba(255,255,255,0.08); background: #111; box-shadow: 0 16px 40px rgba(0,0,0,0.4); }
+    .hero-video p { font-size: 12px; color: #888; text-align: center; margin-top: 10px; line-height: 1.6; }
+    .hero-video p.credit { font-size: 11px; color: #666; margin-top: 4px; }
+    @media (min-width: 900px) {
+      .hero-inner.has-video { display: grid; grid-template-columns: 1fr 280px; gap: 64px; align-items: center; }
+      .hero-inner.has-video .hero-text { align-items: flex-start; text-align: left; }
+      .hero-inner.has-video .cta { justify-content: flex-start; }
+      .hero-inner.has-video .hero-video { width: 100%; margin-top: 0; }
+    }
   </style>
   <noscript><style>.fade-in{opacity:1!important;transform:none!important}</style></noscript>
   <style>@media(prefers-reduced-motion:reduce){.fade-in{opacity:1!important;transform:none!important;transition:none!important}*{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}</style>
+  <link rel="icon" href="/assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 </head>
 <body>
   <div class="nav">
-    <a href="/">&larr; LHTz</a>
+    <a href="/"><span aria-hidden="true">&larr;</span><img src="/assets/brand/lhtz-wordmark-dark.svg" alt="LHTz" width="53" height="30" style="margin-left:10px"></a>
     <div class="lang-switch">
       <a href="/apps/taali/" class="active">JA</a>
       <a href="/en/apps/taali/">EN</a>
@@ -170,27 +185,37 @@
   </div>
 
   <div class="hero">
-    <img src="/assets/icon-taali.png" alt="Taali" class="hero-icon">
-    <h1>Taali</h1>
-    <p class="subtitle">練習したい区間だけを、すぐ再生</p>
-    <div class="cta">
-      <div class="coming-soon">
-        <div class="badges">
-          <span class="badge-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>App Store</span>
-          <span class="badge-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>Google Play</span>
+    <div class="hero-inner has-video">
+      <div class="hero-text">
+        <img src="/assets/icon-taali.png" alt="Taali" class="hero-icon">
+        <h1>Taali</h1>
+        <p class="tagline">曲の都合より、こっちの都合。</p>
+        <p class="subtitle">流したい所だけ、流したい順に。</p>
+        <div class="cta">
+          <a href="/go/taali/app-store/" rel="nofollow"><img src="/assets/app-store-badge.svg" alt="App Store でダウンロード"></a>
+          <div class="store-soon">
+            <span class="badge-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>Google Play</span>
+            <span class="note">Android 版は近日公開</span>
+          </div>
         </div>
-        <span class="note">近日公開</span>
+      </div>
+      <div class="hero-video">
+        <video controls playsinline muted preload="none" width="720" height="1280" poster="/assets/taali/howto-ja-vertical-poster.webp" aria-label="使い方の動画（音は出ません）">
+          <source src="/assets/taali/howto-ja-vertical.mp4" type="video/mp4">
+        </video>
+        <p>使い方の動画（音は出ません）</p>
+        <p class="credit">映像: Blender Foundation / Blender Studio のオープンムービー（CC BY）</p>
       </div>
     </div>
   </div>
 
   <div class="section fade-in">
     <div class="section-title">About</div>
-    <h2>ダンスの練習を、<br>止めずに回す。</h2>
+    <h2>流したい所だけ、<br>流したい順に。</h2>
     <p>
-      曲の長い前奏を飛ばして「ダンスが始まる所」から流したい。サビだけを何度も繰り返したい。発表会用に数曲をつなげて通したい。Taali（ターリ）は、そんな練習の現場のストレスを減らす、ダンスチーム向けのプレイヤーです。曲名で検索して追加するか、YouTubeのURLを貼り付けるだけ。アカウント登録は不要です。
+      長い前奏は飛ばして、始めたい所から流したい。サビだけを何度も繰り返したい。数曲をつなげて、決めた順に通したい。Taali（ターリ）は、曲の流れに合わせるのではなく、こっちの段取りで曲を流すプレイヤーです。ダンス・歌・楽器の練習に。YouTubeの動画（公式プレイヤーでそのまま再生し、ダウンロードはしません）と、スマホの音声ファイル（ファイルモード）で使えます。YouTubeの曲は、曲名で検索するか、URLを貼り付けるだけ。アカウント登録は不要です。
     </p>
-    <p class="about-note">※ 再生にはインターネット接続が必要です。YouTubeの公式プレイヤーで再生するため、埋め込み再生が許可されていない動画は再生できません。</p>
+    <p class="about-note">※ YouTubeモードの再生にはインターネット接続が必要です。YouTubeモードは、YouTubeの公式プレイヤーで再生するため、埋め込み再生が許可されていない動画は再生できません。ファイルモードも、接続確認のためわずかな通信を行うことがあります。</p>
   </div>
 
   <div class="section fade-in">
@@ -201,13 +226,13 @@
         <div class="step-num">1</div>
         <div class="step-body">
           <h3>曲を探して追加</h3>
-          <p>曲名で検索するか、YouTubeのURLを貼り付けて追加します。</p>
+          <p>曲名で検索するか、YouTubeのURLを貼り付けて追加します。ファイルモードでは、端末にある音声ファイルを選びます。</p>
         </div>
       </div>
       <div class="step-card">
         <div class="step-num">2</div>
         <div class="step-body">
-          <h3>練習する区間を決める</h3>
+          <h3>流す所を決める</h3>
           <p>バーを動かして聞き、「ここから」「ここまで」で確定。拡大バーで前後10秒を細かく調整できます。</p>
         </div>
       </div>
@@ -215,7 +240,7 @@
         <div class="step-num">3</div>
         <div class="step-body">
           <h3>すぐに再生</h3>
-          <p>再生を押すと、決めた位置からすぐ始まります。数曲をつなげた仮想メドレーや、ループ再生で通せます。</p>
+          <p>再生を押すと、決めた位置からすぐ始まります。数曲をつなげたメドレーや、ループ再生で通せます。</p>
         </div>
       </div>
     </div>
@@ -223,16 +248,16 @@
 
   <div class="section fade-in">
     <div class="section-title">Features</div>
-    <h2>練習の「困った」に効く機能。</h2>
+    <h2>練習の「困った」に<span style="display:inline-block">効く機能。</span></h2>
     <div class="features">
       <div class="feature-card">
         <span class="feature-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 2 2 4-4"/><path d="m3 7 2 2 4-4"/><path d="M13 6h8"/><path d="M13 12h8"/><path d="M13 18h8"/></svg></span>
         <h3>曲ごとの開始・終了</h3>
-        <p>練習したい区間だけを切り出して再生。長い前奏は飛ばせます。</p>
+        <p>曲ごとに始まりと終わりを決めて、流したい所だけを再生。長い前奏は飛ばせます。</p>
       </div>
       <div class="feature-card">
         <span class="feature-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg></span>
-        <h3>仮想メドレー</h3>
+        <h3>メドレー</h3>
         <p>数曲をつないで続けて再生。順番はかんたんに入れ替え、ループは1曲／全曲から選べます。</p>
       </div>
       <div class="feature-card">
@@ -248,36 +273,40 @@
       <div class="feature-card">
         <span class="feature-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></span>
         <h3>テンポ変更</h3>
-        <p>0.75x〜1.0x。音程を変えずに、振り入れの練習に。</p>
+        <p>0.75x〜1.0x。ゆっくり合わせたいときに。</p>
       </div>
       <div class="feature-card">
         <span class="feature-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></svg></span>
         <h3>セットリストを共有</h3>
         <p>LINEなどでリンクを共有。受け取った人は同じ設定で練習できます。曲と区間のキューシートはテキストで共有できます。</p>
       </div>
+      <div class="feature-card">
+        <span class="feature-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
+        <h3>ファイルモード</h3>
+        <p>端末にある音声ファイルを選んで、同じ区間・ループ・メドレー・テンポ変更で練習。拍（ビート）の目印と、小節の頭に合わせる機能つき。ファイルは端末の外へ送られません。Android 版では、再生中に通知が出て、画面ロック中も再生が続きます。</p>
+      </div>
     </div>
-    <p class="about-note">Taaliは音声を保存・結合しません。YouTubeの公式プレイヤーの再生位置を操作するだけなので、再生は公式にカウントされます。</p>
+    <p class="about-note">YouTubeモードでは、Taaliは音声を保存・結合しません。YouTubeの公式プレイヤーの再生位置を操作するだけなので、再生は公式にカウントされます。ファイルモードは、ご自身が再生してよい音声ファイルを端末の中だけで使い、外へは送りません。ファイルモードでは、YouTubeのプレイヤーを表示しないので、YouTubeの広告は出ません（YouTubeモードの広告は、Premiumに入っていても出ることがあります）。</p>
   </div>
 
   <div class="screenshots fade-in">
     <div class="section-title">Screenshots</div>
     <h2>こんな感じ。</h2>
     <div class="screenshot-scroll">
-      <img src="/assets/taali/screenshots/ja/01-hero.webp" alt="練習したい区間だけをサクッと再生" loading="lazy">
-      <img src="/assets/taali/screenshots/ja/03-editor.webp" alt="区間を拡大バーで細かく調整" loading="lazy">
-      <img src="/assets/taali/screenshots/ja/04-list.webp" alt="仮想メドレーのリスト" loading="lazy">
+      <img src="/assets/taali/screenshots/ja/01-hero.webp" alt="前奏は、もう待たない。流す所の始まりと終わりを決める画面" loading="lazy">
+      <img src="/assets/taali/screenshots/ja/02-list.webp" alt="数曲をつないで、流したい順に。曲順のリスト" loading="lazy">
+      <img src="/assets/taali/screenshots/ja/03-file.webp" alt="スマホの音声ファイルでも使える" loading="lazy">
+      <img src="/assets/taali/screenshots/ja/04-filelist.webp" alt="音声ファイルも、流したい順に。" loading="lazy">
     </div>
   </div>
 
   <div class="footer-cta fade-in">
     <h2>今日の練習は、これで。</h2>
     <div class="cta">
-      <div class="coming-soon">
-        <div class="badges">
-          <span class="badge-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>App Store</span>
-          <span class="badge-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>Google Play</span>
-        </div>
-        <span class="note">近日公開</span>
+      <a href="/go/taali/app-store/" rel="nofollow"><img src="/assets/app-store-badge.svg" alt="App Store でダウンロード"></a>
+      <div class="store-soon">
+        <span class="badge-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>Google Play</span>
+        <span class="note">Android 版は近日公開</span>
       </div>
     </div>
   </div>
