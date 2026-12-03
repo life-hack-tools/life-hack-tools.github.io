@@ -1747,4 +1747,31 @@
     <lastmod>2026-11-28</lastmod>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://lh.tools/privacy/gigful/</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://lh.tools/privacy/gigful/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lh.tools/en/privacy/gigful/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://lh.tools/vi/privacy/gigful/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lh.tools/privacy/gigful/"/>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://lh.tools/en/privacy/gigful/</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://lh.tools/privacy/gigful/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lh.tools/en/privacy/gigful/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://lh.tools/vi/privacy/gigful/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lh.tools/privacy/gigful/"/>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://lh.tools/vi/privacy/gigful/</loc>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://lh.tools/privacy/gigful/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://lh.tools/en/privacy/gigful/"/>
+    <xhtml:link rel="alternate" hreflang="vi" href="https://lh.tools/vi/privacy/gigful/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://lh.tools/privacy/gigful/"/>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.7</priority>
+  </url>
 </urlset>
