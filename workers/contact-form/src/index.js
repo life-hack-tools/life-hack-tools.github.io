@@ -91,6 +91,7 @@ const APPS = {
   ruga: 'Ruga',
   taali: 'Taali',
   gigful: 'Gigful',
+  honabi: 'ほなび',
 };
 
 const APP_TOPICS = ['feedback', 'bug', 'question', 'deletion'];

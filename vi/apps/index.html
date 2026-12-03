@@ -109,6 +109,11 @@
     .app-card:hover img {
       transform: scale(1.08);
     }
+    .app-card .app-status {
+      font-size: 12px; font-weight: 700; letter-spacing: 1px;
+      color: #d0a15e; border: 1px solid rgba(208,161,94,0.35);
+      border-radius: 999px; padding: 2px 12px;
+    }
     .app-card h2 {
       font-size: 20px;
       font-weight: 700;
@@ -136,10 +141,13 @@
   </style>
   <noscript><style>.fade-in{opacity:1!important;transform:none!important}</style></noscript>
   <style>@media(prefers-reduced-motion:reduce){.fade-in{opacity:1!important;transform:none!important;transition:none!important}*{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}</style>
+  <link rel="icon" href="/assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 </head>
 <body>
   <div class="nav">
-    <a href="/vi/">&larr; LHTz</a>
+    <a href="/vi/"><span aria-hidden="true">&larr;</span><img src="/assets/brand/lhtz-wordmark-dark.svg" alt="LHTz" width="53" height="30" style="margin-left:10px"></a>
     <div class="lang-switch">
       <a href="/apps/">JA</a>
       <a href="/en/apps/">EN</a>
@@ -151,6 +159,12 @@
     <h1>Ứng dụng</h1>
 
     <div class="app-grid">
+      <!-- アイコンは未決（2026-11-28）。決まったら img を足し、公開後に app-status を外す -->
+      <a href="/vi/apps/honabi" class="app-card" data-accent="amber">
+        <h2>Honabi</h2>
+        <span class="app-status">Sắp ra mắt</span>
+        <p>Tìm trợ cấp, hỗ trợ tại Nhật Bản cho hộ kinh doanh cá thể và doanh nghiệp nhỏ. Lọc chương trình của trung ương, tỉnh, thành phố, xem khả năng đủ điều kiện, và theo dõi bằng tiến độ, ghi chú, nhắc nhở hạn chót. Ứng dụng hiển thị bằng tiếng Nhật. Không phải ứng dụng chính thức của nhà nước.</p>
+      </a>
       <a href="/vi/apps/aske" class="app-card" data-accent="amber">
         <img src="/assets/icon-aske.png" alt="Aske">
         <h2>Aske</h2>
@@ -159,7 +173,7 @@
       <a href="/vi/apps/taali" class="app-card" data-accent="orange">
         <img src="/assets/icon-taali.png" alt="Taali">
         <h2>Taali</h2>
-        <p>Taali là trình phát dành cho đội nhảy: chỉ phát, lặp và ghép medley đoạn cần tập, có đếm nhịp 5-6-7-8 và đổi tốc độ.</p>
+        <p>Theo ý bạn, chứ không theo bài hát. Taali chỉ phát đoạn bạn muốn, theo thứ tự bạn muốn, để tập nhảy, hát hay chơi nhạc cụ. Với video YouTube và tệp âm thanh trên điện thoại, bạn có thể phát lặp, nối nhiều bài thành medley, đổi tốc độ 0.75x–1.0x và chia sẻ danh sách bài.</p>
       </a>
       <a href="/vi/apps/zobo" class="app-card" data-accent="blue">
         <img src="/assets/icon-zobo.png" alt="Zobo">
@@ -202,7 +216,7 @@
         <p>Ứng dụng quản lý kho đồ gia đình. Theo dõi số lượng thực phẩm, đồ dùng, thuốc và chia sẻ với gia đình. Không bao giờ quên mua sắm.</p>
       </a>
       <a href="/vi/apps/mahjong-cho" class="app-card" data-accent="amber">
-        <img src="/assets/icon-mahjong-cho.png" alt="Mahjong Cho">
+        <img src="/assets/icon-mahjong-cho.png?v=20261130" alt="Mahjong Cho">
         <h2>Mahjong Cho</h2>
         <p>Ứng dụng ghi điểm mạt chược. Ghi lại và phân tích kết quả trận đấu một cách dễ dàng.</p>
       </a>

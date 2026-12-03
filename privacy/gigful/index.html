@@ -34,7 +34,10 @@
   
 .fade-in{opacity:1!important;transform:none!important}
 @media(prefers-reduced-motion:reduce){.fade-in{opacity:1!important;transform:none!important;transition:none!important}*{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
-.fade-in{opacity:1;transform:none}.intro{color:#bbb}.policy-section p{color:#bbb}.updated{color:#aaa}a{color:#a9c9ba}.page-links{display:flex;gap:18px;flex-wrap:wrap;margin-top:36px}.page-links a{color:#b9d7c9}h2{scroll-margin-top:90px}.beta{display:inline-block;background:#19372f;color:#cee8dc;padding:5px 12px;border-radius:7px;margin-bottom:20px}.hero-icon{width:100px;height:100px;object-fit:contain;border-radius:24px;margin-bottom:20px}.content{overflow-wrap:anywhere}.policy-section h2{margin-top:28px}.policy-section p{margin:14px 0}.nav{gap:12px}.lang-switch a{min-height:36px;display:flex;align-items:center}.nav a{min-height:36px;display:flex;align-items:center}a:focus-visible{outline:3px solid #b7dbc9;outline-offset:4px}.contact-card{margin-top:24px}</style></head><body><nav class="nav" aria-label="Life Hack Tools"><a href="/" >← LHTz</a><div class="lang-switch"><a href="/privacy/gigful/" hreflang="ja" lang="ja" class="active" aria-current="page">JA</a><a href="/en/privacy/gigful/" hreflang="en" lang="en">EN</a><a href="/vi/privacy/gigful/" hreflang="vi" lang="vi">VI</a></div></nav><main class="content"><h1>Gigful プライバシーポリシー</h1><div class="policy-section"><p class="updated">最終更新: 2026年11月1日。</p>
+.fade-in{opacity:1;transform:none}.intro{color:#bbb}.policy-section p{color:#bbb}.updated{color:#aaa}a{color:#a9c9ba}.page-links{display:flex;gap:18px;flex-wrap:wrap;margin-top:36px}.page-links a{color:#b9d7c9}h2{scroll-margin-top:90px}.beta{display:inline-block;background:#19372f;color:#cee8dc;padding:5px 12px;border-radius:7px;margin-bottom:20px}.hero-icon{width:100px;height:100px;object-fit:contain;border-radius:24px;margin-bottom:20px}.content{overflow-wrap:anywhere}.policy-section h2{margin-top:28px}.policy-section p{margin:14px 0}.nav{gap:12px}.lang-switch a{min-height:36px;display:flex;align-items:center}.nav a{min-height:36px;display:flex;align-items:center}a:focus-visible{outline:3px solid #b7dbc9;outline-offset:4px}.contact-card{margin-top:24px}</style>  <link rel="icon" href="/assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+</head><body><nav class="nav" aria-label="Life Hack Tools"><a href="/"><span aria-hidden="true">&larr;</span><img src="/assets/brand/lhtz-wordmark-dark.svg" alt="LHTz" width="53" height="30" style="margin-left:10px"></a><div class="lang-switch"><a href="/privacy/gigful/" hreflang="ja" lang="ja" class="active" aria-current="page">JA</a><a href="/en/privacy/gigful/" hreflang="en" lang="en">EN</a><a href="/vi/privacy/gigful/" hreflang="vi" lang="vi">VI</a></div></nav><main class="content"><h1>Gigful プライバシーポリシー</h1><div class="policy-section"><p class="updated">最終更新: 2026年12月3日。</p>
 <p>Life Hack Tools（以下「運営者」）は、Gigfulで扱う情報を次のとおり取り扱います。</p>
 <h2>イベントのデータ</h2>
 <p>製品版では、イベントのデータは既定でGoogle Firebase（Authentication・Cloud Firestore・Cloud Functions。Cloud Functionsは東京リージョン）に保存されます。保存するのは、イベント名・日付・会場・定員・スタッフ人数、券種、費目、分配、担当者・チーム・出演時間、借り物、予定です。担当者名・貸主名などは利用者が入力する自由入力で、第三者の名前を含むことがあります。必要な範囲の情報だけを入力してください。</p>
@@ -47,9 +50,9 @@
 <h2>会場の検索</h2>
 <p>会場名を検索すると、入力した文字列がCloud Functionsを経由してLHTzの位置情報基盤（places-gateway）に送られ、Google Places APIに問い合わせます。候補を選ぶと、選んだ場所のIDを同じ経路で送り、住所・電話番号・地図のURL・座標を受け取って、そのイベントの会場の詳細として端末に保存します。端末の位置情報は取得せず、ユーザーIDやメールアドレスもGoogleへは送りません。会場の名前はイベントの一部としてサーバーにも保存されます。小さな地図は、iOSではAppleの標準地図、AndroidではGoogleの地図サービスを使って表示します。</p>
 <h2>出演者の募集</h2>
-<p>主催者は、募集用の公開ページ（https://gigful-lht.web.app/r/…）を作れます。ページには、主催者が入れたタイトル・日時・会場・条件・連絡先・持ち時間が公開されます。ページを開いた人はログインなしで応募でき、応募者が入力した名前・連絡先・演目・持ち時間・メッセージはFirebaseに保存され、主催者のアプリだけが読めます。応募者の通信情報（IPアドレス等）は、Firebaseが通信を処理するために受け取ります。応募者本人からの削除の依頼は、主催者または下記の窓口で受け付けます。</p>
+<p>主催者は、募集用の公開ページ（https://gigful.lh.tools/r/…）を作れます。ページには、主催者が入れたタイトル・日時・会場・条件・連絡先・持ち時間が公開されます。ページを開いた人はログインなしで応募でき、応募者が入力した名前・連絡先・演目・持ち時間・メッセージはFirebaseに保存され、主催者のアプリだけが読めます。応募者の通信情報（IPアドレス等）は、Firebaseが通信を処理するために受け取ります。応募者本人からの削除の依頼は、主催者または下記の窓口で受け付けます。</p>
 <h2>クラッシュ報告（同意した場合のみ）</h2>
-<p>初回に、クラッシュ報告を送るかを尋ねます。同意した場合だけ、Sentryに、アプリのバージョン、OSの名前とバージョン、機種の分類、エラーの発生位置（関数名・ファイル名・行番号）を送ります。エラーの文言、操作の履歴、イベントの内容、ユーザーID、IPアドレスは送りません。同意はあとから変えられます。</p>
+<p>Sentryへのクラッシュ報告は初期状態で無効です。設定の「クラッシュ情報を送る」を有効にした場合だけ、アプリのバージョン、OSの名前とバージョン、機種の分類、エラーの発生位置（関数名・ファイル名・行番号）を送信します。アプリが組み立てる報告には、エラーの文言、操作の履歴、イベントの内容、ユーザーID、IPアドレスを含めません。Sentryには接続時のIPアドレスがネットワーク情報として届きます。自動セッション送信と性能計測は無効で、設定からいつでも停止できます。</p>
 <h2>アプリ内課金</h2>
 <p>買い切りのGigful Proを購入・復元する版では、AppleまたはGoogleが購入を処理し、購入の確認のためにRevenueCat（米国）へ購入の記録（レシート・購入トークン）とRevenueCatが付ける匿名の識別子が送られます。氏名・メールアドレス・イベントの内容は送りません。広告IDによる計測は行いません。</p>
 <h2>更新の配信</h2>
@@ -59,7 +62,7 @@
 <h2>バックアップと書き出し</h2>
 <p>JSONには入力したイベントの情報が、PDFには運営表に含まれる情報が入ります。利用者が書き出したときだけ作られ、保存先・送信先は利用者がOSの画面で選びます。書き出したファイルやOSのバックアップは、アプリ内で削除しても自動では削除されません。</p>
 <h2>保存期間と削除</h2>
-<p>端末のイベントは、アプリ内で削除するか、アプリを削除するまで保存されます。現在のアプリには、サーバー上のイベントやアカウントをアプリ内から削除する機能はありません。「端末の一覧から削除」は端末のコピーだけを消し、サーバーのデータは残ります。サーバーのデータの削除は、下記の窓口に、削除したいイベントまたはアカウントを伝えて依頼してください。運営者が確認のうえ削除します。期限切れの招待や外した参加者の記録は、自動では削除されません。</p>
+<p>端末のイベントは、アプリ内で削除するか、アプリを削除するまで保存されます。サーバーのデータは削除依頼まで保存し、最終更新から2年を過ぎた共有イベントは運営者が削除することがあります。共有設定が有効な版では、設定の「アカウントを削除」からサーバー上のアカウントと関連データの削除を開始できます。削除画面には、削除されるものと残るもの、アカウント ID が表示されます。他の参加者がいる共有イベントは残り、あなたは作成者から外れます。端末内のイベントは残り、共有解除後は端末だけのイベントになります。画面から削除を開始できない場合は info@lh.tools へ、表示されたアカウント ID と対象イベントなどの情報を添えてご連絡ください。30 日以内に対応します。期限切れの招待や外した参加者の記録は自動削除されないため、削除したい場合は依頼に含めてください。</p>
 <h2>委託先</h2>
 <p>運営者は、Google（Firebase・Places API・Googleの地図サービス）、Apple、Sentry、RevenueCat、Expo（EAS Update）、お問い合わせの受付先（form.lh.tools）に、上記の目的の範囲で処理を委託・利用します。法令に基づく場合を除き、利用者のデータを第三者に提供しません。</p>
 <h2>お問い合わせ</h2>
