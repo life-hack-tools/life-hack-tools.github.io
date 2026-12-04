@@ -68,7 +68,7 @@
       <h2><span class="num">01</span>Information the app handles (on your device)</h2>
       <p>The app saves the following information <strong>only on your device</strong>.</p>
       <ul><li><strong>Workout records:</strong> dates, exercises, set weight, reps, time and distance, completion status, and an in-progress workout</li><li><strong>Templates and settings:</strong> saved templates, language, rest timer setting, and bar weight</li></ul>
-      <p>This information is not sent to our servers. When you first enable friend sharing, a separate anonymous Firebase account is created for sharing. Firebase stores an optional display name, friendships, invitations, and streak data. Email-link recovery on another device is not yet available. The app does not use your name, contacts, photos, or camera.</p>
+      <p>This information is not sent to our servers. When you first enable friend sharing, a separate anonymous Firebase account is created for sharing. Firebase stores an optional display name, friendships, invitations, and streak data. If you link a recovery email, Firebase Authentication stores that address until account deletion and uses it only for account recovery. The app does not use your name, contacts, photos, or camera.</p>
     </div>
     <div class="policy-section fade-in">
       <h2><span class="num">02</span>Communication with outside services</h2>
@@ -83,7 +83,7 @@
     </div>
     <div class="policy-section fade-in">
       <h2><span class="num">04</span>What the app does not collect or use</h2>
-      <p>The app has no advertising, no analytics, no automatic crash reporting, and no in-app purchases.</p>
+      <p>The app does not use advertising, analytics, or in-app purchases. When configured in a production build, crash and app-hang diagnostics are sent to Sentry (Functional Software, Inc.). Events exclude input and screen-interaction breadcrumbs, and user, request, and extra data are removed. We will add Sentry retention details after confirming them.</p>
     </div>
     <div class="policy-section fade-in">
       <h2><span class="num">05</span>Deleting data</h2>
@@ -93,8 +93,8 @@
     </div>
     <div class="policy-section fade-in">
       <h2><span class="num">06</span>Third-party services</h2>
-      <ul><li><strong>Expo (EAS Update):</strong> delivery of app updates</li><li><strong>Google Cloud Storage:</strong> delivery of form guide images and videos</li></ul>
-      <p>These are used only as needed to provide the app. We do not sell or share your information with third parties.</p>
+      <ul><li><strong>Firebase (Google):</strong> anonymous account, display name, friendships, invitations, streak data, and any recovery email linked by the user when friend sharing is used, and App Check request protection</li><li><strong>Expo (EAS Update):</strong> delivery of app updates</li><li><strong>Google Cloud Storage:</strong> delivery of form guide images and videos</li><li><strong>Sentry (Functional Software, Inc.):</strong> crash and hang diagnostics when configured in a production build</li></ul>
+      <p>The app does not initialize Firebase when friend sharing is not used. We will update the information about diagnostic collection and retention after verifying it.</p>
     </div>
     <div class="policy-section fade-in">
       <h2><span class="num">07</span>Children's privacy</h2>

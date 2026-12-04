@@ -68,7 +68,7 @@
       <h2><span class="num">01</span>取り扱う情報（端末の中）</h2>
       <p>本アプリは、次の情報を<strong>端末の中にだけ</strong>保存します。</p>
       <ul><li><strong>トレーニング記録:</strong> 日付、種目、セットの重量・回数・時間・距離、完了の状態、進行中のワークアウト</li><li><strong>テンプレートと設定:</strong> 保存したテンプレート、言語、休憩タイマーの設定、バーの重量</li></ul>
-      <p>これらは当団体のサーバーへ送信されません。友人共有を初めて有効にすると、友人共有専用の匿名 Firebase アカウントが作成されます。任意の表示名、友人関係、招待、ストリークを Firebase に保存します。別端末復旧のためのメールリンク連携はまだ提供していません。氏名、連絡先、写真、カメラは利用しません。</p>
+      <p>これらは当団体のサーバーへ送信されません。友人共有を初めて有効にすると、友人共有専用の匿名 Firebase アカウントが作成されます。任意の表示名、友人関係、招待、ストリークを Firebase に保存します。利用者が復旧用メールをリンクした場合、そのメールアドレスは Firebase Authentication にアカウント削除まで保存され、復旧のみに使われます。氏名、連絡先、写真、カメラは利用しません。</p>
     </div>
     <div class="policy-section fade-in">
       <h2><span class="num">02</span>外部との通信</h2>
@@ -83,7 +83,7 @@
     </div>
     <div class="policy-section fade-in">
       <h2><span class="num">04</span>収集・利用しないもの</h2>
-      <p>本アプリには、広告、アクセス解析、クラッシュ情報の自動送信、アプリ内購入はありません。</p>
+      <p>本アプリは広告、アクセス解析、アプリ内購入を使いません。製品版で設定されている場合、クラッシュやアプリのハングの診断情報を Sentry（Functional Software, Inc.）へ送信します。イベントには入力内容や画面操作を含めず、ユーザー情報・リクエスト・追加データを除去します。Sentry側の保持期間は確認後に追記します。</p>
     </div>
     <div class="policy-section fade-in">
       <h2><span class="num">05</span>データの削除</h2>
@@ -93,8 +93,8 @@
     </div>
     <div class="policy-section fade-in">
       <h2><span class="num">06</span>第三者サービス</h2>
-      <ul><li><strong>Expo（EAS Update）:</strong> アプリの更新の配信</li><li><strong>Google Cloud Storage:</strong> フォームガイドの画像・動画の配信</li></ul>
-      <p>これらは本アプリの機能の提供に必要な範囲でのみ利用されます。利用者の情報を第三者に販売・共有することはありません。</p>
+      <ul><li><strong>Firebase（Google）:</strong> 友人共有を使う場合の匿名アカウント、表示名、友人関係、招待、ストリーク、利用者が任意にリンクした復旧用メールの保存と、App Check によるリクエスト保護</li><li><strong>Expo（EAS Update）:</strong> アプリの更新の配信</li><li><strong>Google Cloud Storage:</strong> フォームガイドの画像・動画の配信</li><li><strong>Sentry（Functional Software, Inc.）:</strong> 製品版で設定されている場合のクラッシュ・ハング診断</li></ul>
+      <p>共有を使わない場合、アプリはFirebaseを起動しません。診断サービスの具体的な収集・保持情報は確認後に本ページへ反映します。</p>
     </div>
     <div class="policy-section fade-in">
       <h2><span class="num">07</span>お子様のプライバシー</h2>

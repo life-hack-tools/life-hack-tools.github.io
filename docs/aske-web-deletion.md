@@ -12,7 +12,7 @@ Before enabling the public page, provide the registered Firebase Web App configu
 
 ## Authentication method coverage
 
-The current Aske implementation has the one-time deletion-code path. Email-link account recovery/deletion from a lost device is described in Issue #185's design baseline but is not implemented in PR #186's app or API. The site states this limitation, disallows email-only deletion, and explains that an unlinked anonymous account cannot be identified externally without its active device/code. Do not describe email recovery as available until the app, backend, and this site have been integrated and Emulator-tested.
+The current Aske PR implements email-link recovery by linking the verified email to the existing sharing UID, and supports recovery in the Aske app on another device. This Web page implements deletion by one-time code only; it does not send email links or delete directly from a linked-email session. An email address alone is not proof of a linked recovery account. A user without an active device, a pre-linked verified email, or a valid deletion code cannot be matched to an anonymous account for remote deletion.
 
 ## Data scope and privacy
 
@@ -22,4 +22,4 @@ Deletion covers the sharing display name, streak, friendships, invitations, rate
 
 - Implementation is limited to the existing dedicated site worktree `aske-web-account-deletion`; base site branch `feat/261-pitto-parking-video` remains untouched.
 - No public Firebase Web App credentials, App Check site key, production endpoint, production Firebase configuration, real account, deployment, or publication were accessed or changed.
-- Visual status-path and responsive viewport verification is pending local browser QA before this PR is ready.
+- Chrome headless status-path QA passed for all five server outcomes (invalid/expired, deleted, in-progress, generic failure, plus format rejection logic) in Japanese, English, and Vietnamese. Each attempted submission cleared the input and left the code out of the URL. Browser-access host was unavailable for a visible viewport inspection; a second heavy.sh interactive QA remained queued behind an unrelated long run. No real Firebase App Check provider or production endpoint was used.

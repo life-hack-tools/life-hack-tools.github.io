@@ -4,8 +4,8 @@
 - [x] 運動履歴・テンプレート・バックアップが残ること、コード/メールをURLやログへ出さないことを明記
 - [x] ja/en/viで無効/期限切れ・成功・処理中・失敗の応答表示をChrome headless経由で検証。各送信後コード欄が空、URLにコードなし
 - [x] sitemap XML、HTML基本構造、内部リンク、git diff --checkを確認
-- [ ] PR #186 API側のApp Check/CORS/rate-limit/log-redaction 実装、Web App/App Check本番設定と実Endpointが整うまで送信は無効
-- [ ] Email Link復旧/削除はアプリ・API未実装。実装とEmulator検証を待つ
+- [ ] PR #186 API側にはApp Check検証、CORS、log-redactionが実装済み。公開Web App/App Check設定と実Endpointが整うまで送信は無効。public endpointに明示IP rate-limitなし、公開前にabuse運用を確認
+- [x] Email Link復旧はPR #186でアプリ/APIに実装済み、Emulatorテストを確認。Webページはコード削除専用で、登録済みメールからの削除はアプリで復旧後に案内
 - [ ] ユーザー確認後にマージ・公開URLのHTTP確認（デプロイ・本番Firebase変更なし）
 
 ### Review

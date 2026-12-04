@@ -13,7 +13,7 @@
   catch { result.textContent = lang.ready; return; }
   form.addEventListener('submit', async (event) => {
     event.preventDefault(); const code = codeField.value.trim();
-    if (!/^[A-Za-z0-9_-]{43}$/.test(code)) { result.textContent = lang.bad; return; }
+    if (!/^[A-Za-z0-9_-]{43}$/.test(code)) { result.textContent = lang.bad; codeField.value = ''; return; }
     button.disabled = true; result.textContent = lang.working;
     try { const token = await firebase.appCheck().getToken(false); const response = await fetch(config.endpoint, { method: 'POST', mode: 'cors', credentials: 'omit', referrerPolicy: 'no-referrer', headers: { 'Content-Type': 'application/json', 'X-Firebase-AppCheck': token.token }, body: JSON.stringify({ code }) }); let body = {}; try { body = await response.json(); } catch { /* generic failure */ } result.textContent = response.status === 200 && body.status === 'deleted' ? lang.deleted : response.status === 202 && body.status === 'in_progress' ? lang.pending : response.status === 400 ? lang.invalid : lang.failed; }
     catch { result.textContent = lang.failed; }
