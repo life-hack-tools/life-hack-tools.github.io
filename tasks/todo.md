@@ -1,3 +1,16 @@
+## 2026-12-05 Aske Web共有アカウント削除（site #185 integration）
+- [x] Aske Issue #185 / ドラフトPR #186 の契約を確認
+- [x] ja/en/viの削除ページ・App Check Web初期化・環境契約とPrivacy/Support導線を追加
+- [x] 運動履歴・テンプレート・バックアップが残ること、コード/メールをURLやログへ出さないことを明記
+- [x] ja/en/viで無効/期限切れ・成功・処理中・失敗の応答表示をChrome headless経由で検証。各送信後コード欄が空、URLにコードなし
+- [x] sitemap XML、HTML基本構造、内部リンク、git diff --checkを確認
+- [ ] PR #186 API側のApp Check/CORS/rate-limit/log-redaction 実装、Web App/App Check本番設定と実Endpointが整うまで送信は無効
+- [ ] Email Link復旧/削除はアプリ・API未実装。実装とEmulator検証を待つ
+- [ ] ユーザー確認後にマージ・公開URLのHTTP確認（デプロイ・本番Firebase変更なし）
+
+### Review
+フォーム送信はFirebase App Check Web tokenを `X-Firebase-AppCheck` に付けてHTTPS endpointへJSON POSTする。現在のAske PRのEmulatorモックではApp Check/CORSが強制されないため、サイトの送信設定は未配置でdisabledのまま。状態遷移検証にはテスト専用ローカルendpointとheadless Chromeを使用し、実データや本番設定には接続していない。登録済みメール方式は実装済みでないため未提供と明記。
+
 ## 2026-11-28 ほなびの専用ページ 9 枚と一覧（#238）
 - [x] honabi-app origin/main 783d42f のコードでプライバシーの事実を確認（保存先・通知・Sentry・公開データ・権限・削除）
 - [x] 紹介・プライバシー・サポート × ja/en/vi を Zobo の型で作成。ストアは「近日公開」の仮ボタン、アイコン欄は出さない

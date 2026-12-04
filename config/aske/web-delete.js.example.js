@@ -1,0 +1,1 @@
+window.ASKE_DELETE_CONFIG = { apiKey: 'demo-key', authDomain: 'localhost', projectId: 'demo-aske', appId: 'demo-web-app', appCheckSiteKey: 'demo-recaptcha-enterprise-site-key', endpoint: 'http://127.0.0.1:8788/submitDeletionCode' };

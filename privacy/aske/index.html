@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>プライバシーポリシー - Aske - Life Hack Tools</title>
-  <meta name="description" content="Aske のプライバシーポリシー。アカウント登録・広告・解析はなく、トレーニング記録は端末の中だけに保存します。">
+  <meta name="description" content="Aske のプライバシーポリシー。友人共有は任意の匿名アカウントを使い、トレーニング記録は端末の中だけに保存します。">
   <link rel="canonical" href="https://lh.tools/privacy/aske/">
   <link rel="alternate" hreflang="ja" href="https://lh.tools/privacy/aske/">
   <link rel="alternate" hreflang="en" href="https://lh.tools/en/privacy/aske/">
@@ -68,13 +68,13 @@
       <h2><span class="num">01</span>取り扱う情報（端末の中）</h2>
       <p>本アプリは、次の情報を<strong>端末の中にだけ</strong>保存します。</p>
       <ul><li><strong>トレーニング記録:</strong> 日付、種目、セットの重量・回数・時間・距離、完了の状態、進行中のワークアウト</li><li><strong>テンプレートと設定:</strong> 保存したテンプレート、言語、休憩タイマーの設定、バーの重量</li></ul>
-      <p>これらは当団体のサーバーへ送信されません。本アプリには、アカウント登録、ログイン、氏名、メールアドレス、位置情報、連絡先、写真、カメラの利用はありません。</p>
+      <p>これらは当団体のサーバーへ送信されません。友人共有を初めて有効にすると、友人共有専用の匿名 Firebase アカウントが作成されます。任意の表示名、友人関係、招待、ストリークを Firebase に保存します。別端末復旧のためのメールリンク連携はまだ提供していません。氏名、連絡先、写真、カメラは利用しません。</p>
     </div>
     <div class="policy-section fade-in">
       <h2><span class="num">02</span>外部との通信</h2>
       <p>本アプリが外部と行う通信は次のとおりです。</p>
       <ul><li><strong>アプリの更新の確認（Expo, EAS Update）:</strong> 更新の有無を確認し、更新を受け取るため、ランダムに生成したインストール ID、アプリのバージョン、OS の種類などを Expo（650 Industries, Inc.）に送ります。</li><li><strong>フォームガイドの画像・動画の取得（Google Cloud Storage）:</strong> 種目のフォームガイドを表示するため、画像と動画を Google Cloud Storage から読み込みます。通信の仕組み上、IP アドレスなどの接続元の情報が Google に伝わります。本アプリがこの通信で利用者を識別する情報を送ることはありません。</li></ul>
-      <p>上記以外に、本アプリが利用者の情報を外部へ送信することはありません。</p>
+      <p>友人共有を有効にした場合は、上記に加えて共有用の匿名ID、表示名、友人関係、招待、ストリークを Firebase に送信します。運動記録の詳細は送信しません。</p>
     </div>
     <div class="policy-section fade-in">
       <h2><span class="num">03</span>バックアップと復元</h2>
@@ -89,7 +89,7 @@
       <h2><span class="num">05</span>データの削除</h2>
       <p>端末の中のデータは、アプリをアンインストールすると削除されます。アプリ内の「この端末の記録を初期化」からも削除できます。</p>
       <p>端末の OS 標準のバックアップ機能（iCloud やGoogle のバックアップなど）に、アプリのデータが含まれる場合があります。その場合は、各機能の設定から削除してください。</p>
-      <p>当団体のサーバーにはトレーニング記録が保存されないため、削除のご依頼の対象となるデータはありません。</p>
+      <p>友人共有の表示名、ストリーク、友人関係、招待、共有用匿名アカウントは、アプリ内の削除操作または<a href="/privacy/aske/delete/">Web削除ページ</a>から削除できます。端末内のトレーニング記録、テンプレート、バックアップはこの操作で削除されません。</p>
     </div>
     <div class="policy-section fade-in">
       <h2><span class="num">06</span>第三者サービス</h2>
