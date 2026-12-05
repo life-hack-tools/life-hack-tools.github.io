@@ -7,11 +7,12 @@
 - [x] メールリンクURLをメモリ内で取得後に履歴から除去。メール、リンク、nonceをWeb Storage/cookieへ保存せず、ログ出力なし
 - [x] Node VMモックでメール送信neutral応答、URL除去、既存メール認証、accountHintのマスク表示、明示確定/成功、未登録Authユーザーcleanup・追加情報欠落時のfail closed、期限切れ/再使用リンクの汎用失敗、コード方式/App Checkヘッダー回帰を確認
 - [x] sitemap XML、HTML基本構造、内部リンク、静的チェック、`git diff --check` を確認
-- [ ] 公開前にPR #186の本番Firebase Web App/App Check設定とコードendpointを用意し、Web clientの認証ドメインを許可する。Callable production App Check強制あり。コードendpointには明示IP rate-limitがないためabuse運用を確認
+- [x] 承認済みFirebase Web App/App Check client configを既存手順で読み、値はignoredな `config/aske/web-delete.js` のみにmode 0600で用意。service credential/debug tokenなし。Auth domain/App Check登録は運用記録で承認済みを確認
+- [ ] Functions未配備のためsubmitDeletionCode endpointは空のまま。デプロイと公開承認後に正確なasia-northeast1 endpointを設定し、rate-limitなしのabuse運用を確認
 - [ ] ユーザー確認後にマージ・公開URLのHTTP確認（デプロイ・本番Firebase変更なし）
 
 ### Review
-サイトPR #264はコードPOST endpointとメール認証Callableを別経路で使う。コード方式はFirebase App Check Web tokenを `X-Firebase-AppCheck` に付けてJSON POSTし、メール方式はFirebase Authの`Persistence.NONE`とApp Check有効化済みFunctions SDKを用いてPR #186のcallableを呼ぶ。旧QAサーバーが8000/8788番ポートを占有したまま待機していたため終了し、その後はネットワークを使わないNode VMモックでUI状態と送信payloadを確認した。サイトからの実Firebase Emulator / Web App Check attestation /実メール送信は行っていない。demo-aske Emulator はPR #186 headの一時worktreeから起動を試したが、Firebase CLIが要求するJDK 21以上にこのMacが届かず起動不可。Aske PR #186の最新CIはvalidateとfirebaseが成功している。テスト値はexample.test等の架空データのみで、本番設定・実データには接続していない。
+サイトPR #264はコードPOST endpointとメール認証Callableを別経路で使う。Compat APIのregion引数が無視されてus-central1に誤送信していたため、app.functions(asia-northeast1)へ修正し、commit 0684940でドラフトを更新。最新Aske #186 head 01228f9のvalidate/firebase CIは成功。demo-aske Auth/Functions/Firestore emulatorをloopbackに限定し、実Chromeでコード削除とメール認証・nonce発行・明示削除を確認した。期限切れnonceはfailed_precondition表示、使用済みメールリンクはINVALID_OOB_CODEの汎用表示、削除後も端末内履歴と相手のアカウントが残った。App Check providerはモックで実attestationは未検証。承認済みFirebase Web/App Checkの公開クライアント値はignoredなmode 0600設定ファイルのみに保存し、endpointは未配備のため空、ページはSDK初期化前にfail closed。実メール・本番ユーザー操作・デプロイ・公開・マージなし。
 
 ## 2026-11-28 ほなびの専用ページ 9 枚と一覧（#238）
 - [x] honabi-app origin/main 783d42f のコードでプライバシーの事実を確認（保存先・通知・Sentry・公開データ・権限・削除）
@@ -67,3 +68,13 @@
 - [x] アプリの正式「帖」画像へ差し替え、3言語の参照URLに更新識別子を追加
 - [x] 画像寸法・差分・参照先を確認
 - [ ] CEO確認後にマージ、本番の画像を照合
+
+
+## 2026-12-05 Aske PR #264 Web client config handoff
+- [x] Aske運用記録からFirebase Management API/App Check configの受け渡し方法を読み、必要な公開クライアント項目のみローカルignored configへ保存（値をログ・PR・文書へ出さない）
+- [x] endpoint空・emulator overrideなしを検証し、送信ボタンがFirebase初期化前にdisabledになることを確認
+- [x] docs/aske-web-deletion.md、config/aske/README.md、PR本文へ差分・QA結果・将来の実環境QA手順を反映
+- [ ] Functionsデプロイと公開の別承認後、正確なHTTPS endpointを設定し、専用テストアカウントで実App Check/email QA（本作業では実施しない）
+
+### Review
+Firebase Management APIのSDK configとApp Check recaptchaEnterpriseConfigを、Aske運用記録にある読み取り手順で取得した。gcloud直接読み取りは403だったため、同じ記録が示すFirebase CLI認証のManagement API読み取りへ切り替え、両方HTTP 200で必須フィールドを確認した。実値はignoredなmode 0600ファイルだけにあり、このコミットにも出ていない。submitDeletionCodeは未配備のためendpointを空にしてfail closed、実Attestation・メール・本番ユーザー操作なし。
