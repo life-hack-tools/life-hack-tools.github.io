@@ -3,9 +3,9 @@
 - [x] ja/en/viの削除ページ・App Check Web初期化・環境契約とPrivacy/Support導線を追加
 - [x] 運動履歴・テンプレート・バックアップが残ること、コード/メールをURLやログへ出さないことを明記
 - [x] 旧コード方式の成功/処理中/無効/期限切れ/失敗を、当時のローカルモック画面と3言語で確認。今回の差分ではNode VMモックでコード方式を回帰確認
-- [x] PR #186の既存メール本人確認・nonce発行/確定/status callableを用いたWebフローをja/en/viへ追加。未登録新規Authユーザーをクリーンアップし、本人確認後も削除範囲とチェックボックスで明示確定
+- [x] PR #186の既存メール本人確認・nonce発行/確定/status callableを用いたWebフローをja/en/viへ追加。新規Authユーザーはクリーンアップし、Auth creation metadata欠落時は削除処理を止め、本人確認後も削除範囲とチェックボックスで明示確定
 - [x] メールリンクURLをメモリ内で取得後に履歴から除去。メール、リンク、nonceをWeb Storage/cookieへ保存せず、ログ出力なし
-- [x] Node VMモックでメール送信neutral応答、URL除去、既存メール認証、accountHintのマスク表示、明示確定/成功、未登録・追加情報欠落ユーザーcleanup、期限切れ/再使用リンクの汎用失敗、コード方式/App Checkヘッダー回帰を確認
+- [x] Node VMモックでメール送信neutral応答、URL除去、既存メール認証、accountHintのマスク表示、明示確定/成功、未登録Authユーザーcleanup・追加情報欠落時のfail closed、期限切れ/再使用リンクの汎用失敗、コード方式/App Checkヘッダー回帰を確認
 - [x] sitemap XML、HTML基本構造、内部リンク、静的チェック、`git diff --check` を確認
 - [ ] 公開前にPR #186の本番Firebase Web App/App Check設定とコードendpointを用意し、Web clientの認証ドメインを許可する。Callable production App Check強制あり。コードendpointには明示IP rate-limitがないためabuse運用を確認
 - [ ] ユーザー確認後にマージ・公開URLのHTTP確認（デプロイ・本番Firebase変更なし）

@@ -9,15 +9,15 @@
   const messages = {
     ja: {
       ready: '安全な送信設定がありません。コードを送信しないでください。', working: '申請を処理しています…', deleted: '友人共有アカウントの削除が完了しました。端末内のトレーニング履歴は残っています。', pending: '削除処理中です。同じコードでしばらくしてから再確認してください。', invalid: 'コードが無効か期限切れです。コードを確認するか、アプリで再発行してください。', failed: '申請を処理できませんでした。時間をおいてから再度お試しください。', bad: 'コードの形式を確認してください。',
-      config: 'メールによる安全な確認は現在設定されていません。メールアドレスを入力しても送信されません。', send: 'アドレスが復旧用に登録済みの場合、確認メールを送ります。届いたリンクを開き、同じアドレスを入力してください。登録状況は表示しません。', action: 'メールリンクを確認しました。同じアドレスを入力して本人確認を続けてください。', verification: 'メールリンクを確認できませんでした。期限切れか、未登録のアドレスの可能性があります。登録状況は表示せず、リンクを再送するかコード方式をお試しください。', verify: '確認中です…', verified: '本人確認ができました。削除範囲を確認し、チェックを入れて確定してください。', confirm: '削除を処理しています…', processing: '削除処理中です。しばらく状態を確認します…', complete: '友人共有アカウントの削除が完了しました。端末内のトレーニング履歴は残っています。', expired: '確認期限が切れたか、確認要求を使えません。最初からやり直してください。', recent: '本人確認から時間が経っています。メールリンクをもう一度開き、再認証してください。', error: '処理できませんでした。アカウントの有無は表示しません。時間をおいて再度お試しください。', consent: '削除を確定する前に、内容を確認してチェックしてください。', sent: '確認メールをリクエストしました。アドレスが登録済みの場合にメールが届きます。',
+      config: 'メールによる安全な確認は現在設定されていません。メールアドレスを入力しても送信されません。', send: 'アドレスが復旧用に登録済みの場合、確認メールを送ります。届いたリンクを開き、同じアドレスを入力してください。登録状況は表示しません。', action: 'メールリンクを確認しました。同じアドレスを入力して本人確認を続けてください。', verification: 'メールリンクを確認できませんでした。期限切れか、未登録のアドレスの可能性があります。登録状況は表示せず、リンクを再送するかコード方式をお試しください。', verify: '確認中です…', verified: '本人確認ができました。削除範囲を確認し、チェックを入れて確定してください。', confirm: '削除を処理しています…', processing: '削除処理中です。しばらく状態を確認します…', complete: '友人共有アカウントの削除が完了しました。端末内のトレーニング履歴は残っています。', expired: '確認期限が切れたか、確認要求を使えません。最初からやり直してください。', recent: '本人確認から時間が経っています。メールリンクをもう一度開き、再認証してください。', error: '処理できませんでした。アカウントの有無は表示しません。時間をおいて再度お試しください。', consent: '削除を確定する前に、内容を確認してチェックしてください。', sent: '確認メールの送信をリクエストしました。メールが届いても、削除できるのは復旧用メールを事前にリンクしたアカウントだけです。',
     },
     en: {
       ready: 'Secure submission is not configured. Do not submit a code.', working: 'Processing the request…', deleted: 'The friend-sharing account was deleted. Workout history on your device remains.', pending: 'Deletion is still processing. Check again later with the same code.', invalid: 'The code is invalid or expired. Check it or issue a new code in the app.', failed: 'We could not process the request. Please try again later.', bad: 'Check the code format.',
-      config: 'Secure email verification is not configured. An email address will not be sent.', send: 'If the address is linked for recovery, a verification email will be sent. Open its link and enter the same address on this page. We do not reveal registration status.', action: 'The email link was detected. Enter the same address to continue verification.', verification: 'We could not verify this link. It may be expired or the address may not be registered for recovery. We do not reveal registration status; request another link or use the code option.', verify: 'Verifying…', verified: 'Identity verified. Review the deletion scope, check the box, and confirm.', confirm: 'Processing deletion…', processing: 'Deletion is processing. Checking status…', complete: 'The friend-sharing account was deleted. Workout history on your device remains.', expired: 'This verification expired or is no longer available. Start again.', recent: 'Verification is no longer recent. Open a new email link to reauthenticate.', error: 'We could not process the request. Account existence is not disclosed. Please try again later.', consent: 'Review the deletion scope and check the box before confirming.', sent: 'Verification email requested. It will arrive if the address is registered.',
+      config: 'Secure email verification is not configured. An email address will not be sent.', send: 'If the address is linked for recovery, a verification email will be sent. Open its link and enter the same address on this page. We do not reveal registration status.', action: 'The email link was detected. Enter the same address to continue verification.', verification: 'We could not verify this link. It may be expired or the address may not be registered for recovery. We do not reveal registration status; request another link or use the code option.', verify: 'Verifying…', verified: 'Identity verified. Review the deletion scope, check the box, and confirm.', confirm: 'Processing deletion…', processing: 'Deletion is processing. Checking status…', complete: 'The friend-sharing account was deleted. Workout history on your device remains.', expired: 'This verification expired or is no longer available. Start again.', recent: 'Verification is no longer recent. Open a new email link to reauthenticate.', error: 'We could not process the request. Account existence is not disclosed. Please try again later.', consent: 'Review the deletion scope and check the box before confirming.', sent: 'Verification email requested. Even if a link arrives, only an account with a recovery email linked in advance can continue.',
     },
     vi: {
       ready: 'Chưa cấu hình gửi yêu cầu an toàn. Không gửi mã.', working: 'Đang xử lý yêu cầu…', deleted: 'Đã xóa tài khoản chia sẻ với bạn bè. Lịch sử tập luyện trên thiết bị vẫn còn.', pending: 'Yêu cầu vẫn đang xử lý. Hãy kiểm tra lại sau bằng cùng mã.', invalid: 'Mã không hợp lệ hoặc đã hết hạn. Hãy kiểm tra hoặc cấp mã mới trong ứng dụng.', failed: 'Không thể xử lý yêu cầu. Vui lòng thử lại sau.', bad: 'Hãy kiểm tra định dạng mã.',
-      config: 'Chưa cấu hình xác minh email an toàn. Địa chỉ email sẽ không được gửi đi.', send: 'Nếu địa chỉ đã liên kết để khôi phục, email xác minh sẽ được gửi. Hãy mở liên kết rồi nhập lại cùng địa chỉ trên trang này. Chúng tôi không tiết lộ trạng thái đăng ký.', action: 'Đã nhận diện liên kết email. Nhập lại cùng địa chỉ để tiếp tục xác minh.', verification: 'Không thể xác minh liên kết này. Liên kết có thể đã hết hạn hoặc địa chỉ chưa đăng ký khôi phục. Chúng tôi không tiết lộ trạng thái đăng ký; hãy yêu cầu liên kết mới hoặc dùng phương thức mã.', verify: 'Đang xác minh…', verified: 'Đã xác minh danh tính. Hãy xem phạm vi xóa, đánh dấu ô và xác nhận.', confirm: 'Đang xử lý việc xóa…', processing: 'Đang xử lý yêu cầu xóa. Đang kiểm tra trạng thái…', complete: 'Đã xóa tài khoản chia sẻ với bạn bè. Lịch sử tập luyện trên thiết bị vẫn còn.', expired: 'Xác minh đã hết hạn hoặc không còn khả dụng. Hãy bắt đầu lại.', recent: 'Xác minh không còn mới. Hãy mở liên kết email mới để xác thực lại.', error: 'Không thể xử lý yêu cầu. Chúng tôi không tiết lộ trạng thái tài khoản. Vui lòng thử lại sau.', consent: 'Hãy xem phạm vi xóa và đánh dấu ô trước khi xác nhận.', sent: 'Đã yêu cầu gửi email xác minh. Email sẽ được gửi nếu địa chỉ đã đăng ký.',
+      config: 'Chưa cấu hình xác minh email an toàn. Địa chỉ email sẽ không được gửi đi.', send: 'Nếu địa chỉ đã liên kết để khôi phục, email xác minh sẽ được gửi. Hãy mở liên kết rồi nhập lại cùng địa chỉ trên trang này. Chúng tôi không tiết lộ trạng thái đăng ký.', action: 'Đã nhận diện liên kết email. Nhập lại cùng địa chỉ để tiếp tục xác minh.', verification: 'Không thể xác minh liên kết này. Liên kết có thể đã hết hạn hoặc địa chỉ chưa đăng ký khôi phục. Chúng tôi không tiết lộ trạng thái đăng ký; hãy yêu cầu liên kết mới hoặc dùng phương thức mã.', verify: 'Đang xác minh…', verified: 'Đã xác minh danh tính. Hãy xem phạm vi xóa, đánh dấu ô và xác nhận.', confirm: 'Đang xử lý việc xóa…', processing: 'Đang xử lý yêu cầu xóa. Đang kiểm tra trạng thái…', complete: 'Đã xóa tài khoản chia sẻ với bạn bè. Lịch sử tập luyện trên thiết bị vẫn còn.', expired: 'Xác minh đã hết hạn hoặc không còn khả dụng. Hãy bắt đầu lại.', recent: 'Xác minh không còn mới. Hãy mở liên kết email mới để xác thực lại.', error: 'Không thể xử lý yêu cầu. Chúng tôi không tiết lộ trạng thái tài khoản. Vui lòng thử lại sau.', consent: 'Hãy xem phạm vi xóa và đánh dấu ô trước khi xác nhận.', sent: 'Đã yêu cầu gửi email xác minh. Dù nhận được liên kết, chỉ tài khoản đã liên kết email khôi phục từ trước mới có thể tiếp tục.',
     },
   };
   const lang = messages[document.documentElement.lang] || messages.en;
@@ -120,9 +120,9 @@
       await authReady;
       await appCheck.getToken(false);
       await auth.sendSignInLinkToEmail(email, { url: `${window.location.origin}${window.location.pathname}?flow=email-delete`, handleCodeInApp: true });
-      emailResult.textContent = lang.sent; startForm.hidden = true; finishForm.hidden = false;
+      emailResult.textContent = lang.sent;
       // Never persist the address to local/session storage or a cookie.
-    } catch { emailResult.textContent = lang.sent; startForm.hidden = true; finishForm.hidden = false; }
+    } catch { emailResult.textContent = lang.sent; }
     finally { document.getElementById('email-start').value = ''; sendButton.disabled = !authReadyOk; }
   });
   finishForm.addEventListener('submit', async (event) => {
@@ -141,7 +141,11 @@
       emailActionLink = '';
       window.history.replaceState(null, document.title, window.location.pathname);
       const extra = credential.additionalUserInfo;
-      if (!extra || typeof extra.isNewUser !== 'boolean' || extra.isNewUser) {
+      if (!extra || typeof extra.isNewUser !== 'boolean') {
+        try { await auth.signOut(); } catch {}
+        emailResult.textContent = lang.verification; requestFreshLink(); return;
+      }
+      if (extra.isNewUser) {
         try { await credential.user.delete(); } finally { await auth.signOut(); }
         emailResult.textContent = lang.verification; requestFreshLink(); return;
       }
@@ -151,7 +155,7 @@
       try {
         const issued = await callable('createWebDeletionNonce');
         nonce = issued.nonce;
-        if (!/^[A-Za-z0-9_-]{43}$/.test(nonce) || typeof issued.accountHint !== 'string' || !issued.accountHint.includes('•')) throw new Error('verification');
+        if (!/^[A-Za-z0-9_-]{43}$/.test(nonce) || typeof issued.accountHint !== 'string' || !/^[^@\s•]•••@[^@\s•]+$/.test(issued.accountHint)) throw new Error('verification');
         document.getElementById('account-hint').textContent = issued.accountHint;
         confirmation.hidden = false; startForm.hidden = true; finishForm.hidden = true;
         emailResult.textContent = lang.verified;
