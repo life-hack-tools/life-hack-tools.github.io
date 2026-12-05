@@ -1,145 +1,61 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rete - Life Hack Tools</title>
-  <meta name="description" content="Tem kỹ thuật số, ngay trên điện thoại.">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thẻ tích tem trên điện thoại cho cửa hàng | Rete</title>
+  <meta name="description" content="Sau khi thanh toán, khách quét mã QR cạnh quầy để tích tem. Cửa hàng tự đặt số tem cần tích và phần thưởng cho khách.">
   <link rel="canonical" href="https://lh.tools/vi/apps/rete/">
   <link rel="alternate" hreflang="ja" href="https://lh.tools/apps/rete/">
   <link rel="alternate" hreflang="en" href="https://lh.tools/en/apps/rete/">
   <link rel="alternate" hreflang="vi" href="https://lh.tools/vi/apps/rete/">
   <link rel="alternate" hreflang="x-default" href="https://lh.tools/apps/rete/">
-  <meta property="og:title" content="Rete - Life Hack Tools">
-  <meta property="og:description" content="Tem kỹ thuật số, ngay trên điện thoại.">
+  <meta property="og:title" content="Thẻ tích tem trên điện thoại cho cửa hàng | Rete">
+  <meta property="og:description" content="Sau khi thanh toán, khách quét mã QR cạnh quầy để tích tem. Cửa hàng tự đặt số tem cần tích và phần thưởng cho khách.">
   <meta property="og:image" content="https://lh.tools/assets/ogp/rete.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
   <meta property="og:url" content="https://lh.tools/vi/apps/rete/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Life Hack Tools">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:site" content="@LifeHackToolz">
-  <meta name="twitter:image" content="https://lh.tools/assets/ogp/rete.png">
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0a0a0a; color: #f0f0f0; overflow-x: hidden; }
-    .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 16px 24px; background: rgba(10,10,10,0.8); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.06); display: flex; justify-content: space-between; align-items: center; }
-    .nav a { color: #aaa; text-decoration: none; font-size: 14px; transition: color 0.3s; }
-    .nav a:hover { color: #fff; }
-    .lang-switch { display: flex; gap: 8px; }
-    .lang-switch a { font-size: 12px; padding: 4px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.15); color: #888; text-decoration: none; transition: all 0.2s; }
-    .lang-switch a:hover { color: #fff; border-color: rgba(255,255,255,0.4); }
-    .lang-switch a.active { color: #fff; background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.3); }
-    .hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 80px 24px; position: relative; overflow: hidden; }
-    .hero::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle at 50% 50%, rgba(220,38,38,0.08) 0%, transparent 50%); animation: pulse 8s ease-in-out infinite; }
-    @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 0.5; } 50% { transform: scale(1.1); opacity: 1; } }
-    .hero-icon { width: 120px; height: 120px; border-radius: 28px; box-shadow: 0 20px 60px rgba(220,38,38,0.2); margin-bottom: 32px; animation: float 6s ease-in-out infinite; position: relative; }
-    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
-    .hero h1 { font-size: clamp(36px, 8vw, 56px); font-weight: 800; letter-spacing: -1px; margin-bottom: 12px; position: relative; }
-    .hero .subtitle { font-size: clamp(16px, 3vw, 20px); color: #888; margin-bottom: 40px; position: relative; }
-    .hero .cta { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; position: relative; }
-    .coming-soon { display: inline-block; padding: 12px 28px; border: 1px solid rgba(255,255,255,0.15); border-radius: 12px; color: #666; font-size: 14px; letter-spacing: 1px; }
-    .section { padding: 100px 24px; max-width: 800px; margin: 0 auto; }
-    .section-title { font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 3px; color: #dc2626; margin-bottom: 16px; }
-    .section h2 { font-size: clamp(28px, 5vw, 40px); font-weight: 700; margin-bottom: 24px; line-height: 1.2; }
-    .section p { font-size: 17px; color: #999; line-height: 1.8; }
-    .features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 48px; }
-    .feature-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 28px; transition: transform 0.3s, border-color 0.3s, background 0.3s; }
-    .feature-card:hover { transform: translateY(-4px); border-color: rgba(220,38,38,0.3); background: rgba(255,255,255,0.06); }
-    .feature-icon { font-size: 32px; margin-bottom: 16px; display: block; }
-    .feature-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
-    .feature-card p { font-size: 14px; color: #777; line-height: 1.6; }
-    .footer-cta { text-align: center; padding: 100px 24px; position: relative; overflow: hidden; }
-    .footer-cta::before { content: ''; position: absolute; bottom: 0; left: -50%; width: 200%; height: 100%; background: radial-gradient(ellipse at 50% 100%, rgba(220,38,38,0.06) 0%, transparent 60%); }
-    .footer-cta h2 { font-size: clamp(24px, 5vw, 36px); font-weight: 700; margin-bottom: 32px; position: relative; }
-    .footer-cta .cta { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; position: relative; }
-    .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
-    .fade-in.visible { opacity: 1; transform: translateY(0); }
-      /* feature-icon-svg */
-    .feature-icon { color: #dc2626; }
-    .feature-icon svg { width: 32px; height: 32px; display: block; }
-      /* features-2x2 */
-    @media (max-width: 560px) { .features { grid-template-columns: 1fr; } }
-  </style>
-  <noscript><style>.fade-in{opacity:1!important;transform:none!important}</style></noscript>
-  <style>@media(prefers-reduced-motion:reduce){.fade-in{opacity:1!important;transform:none!important;transition:none!important}*{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}</style>
-  <link rel="icon" href="/assets/favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="icon" href="/assets/favicon-32.png">
+  <link rel="stylesheet" href="/assets/rete/merchant.css">
 </head>
 <body>
-  <div class="nav">
-    <a href="/vi/"><span aria-hidden="true">&larr;</span><img src="/assets/brand/lhtz-wordmark-dark.svg" alt="LHTz" width="53" height="30" style="margin-left:10px"></a>
-    <div class="lang-switch">
-      <a href="/apps/rete/">JA</a>
-      <a href="/en/apps/rete/">EN</a>
-      <a href="/vi/apps/rete/" class="active">VI</a>
-    </div>
-  </div>
-
-  <div class="hero">
-    <img src="/assets/icon-rete.png" alt="Rete" class="hero-icon">
-    <h1>Rete</h1>
-    <p class="subtitle">Tem kỹ thuật số, ngay trên điện thoại.</p>
-    <div class="cta">
-      <span class="coming-soon">Coming Soon</span>
-    </div>
-  </div>
-
-  <div class="section fade-in">
-    <div class="section-title">Giới thiệu</div>
-    <h2>Không cần thẻ tem<br>giấy nữa.</h2>
-    <p>
-      Rete là ứng dụng tem kỹ thuật số và phần thưởng dành cho nhà hàng và quán cafe.
-      Quét mã QR để thu thập tem và đổi phần thưởng. Đơn giản cho cả quán và khách hàng.
-    </p>
-  </div>
-
-  <div class="section fade-in">
-    <div class="section-title">Tính năng</div>
-    <h2>Kết nối đơn giản.</h2>
-    <div class="features">
-      <div class="feature-card">
-        <span class="feature-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2" /> <path d="M12 18h.01" /></svg></span>
-        <h3>Tem QR</h3>
-        <p>Quét mã QR của quán. Thu thập tem chỉ với một chạm.</p>
+  <header><div class="shell bar">
+    <a href="/vi/" aria-label="LHTz"><img src="/assets/brand/lhtz-wordmark-dark.svg" alt="LHTz" width="84" height="32"></a>
+    <nav aria-label="Ngôn ngữ"><a href="/apps/rete/" lang="ja" hreflang="ja">日本語</a> <a href="/en/apps/rete/" lang="en" hreflang="en">English</a> <a href="/vi/apps/rete/" lang="vi" hreflang="vi" aria-current="page">Tiếng Việt</a></nav>
+  </div></header>
+  <main>
+    <section class="shell hero" aria-labelledby="page-title">
+      <div>
+        <p class="product"><img src="/assets/icon-rete.png" width="48" height="48" alt=""> Rete</p>
+        <h1 id="page-title">Thẻ tích tem trên điện thoại cho cửa hàng</h1>
+        <p class="lead">Sau khi thanh toán, khách quét mã QR cạnh quầy để tích tem. Cửa hàng tự đặt số tem cần tích và phần thưởng cho khách.</p>
+        <a class="button" href="/vi/contact/?app=Rete&amp;topic=other">Hỏi về việc triển khai Rete</a>
+        <p class="status">Sắp ra mắt</p>
       </div>
-      <div class="feature-card">
-        <span class="feature-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14" /> <path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8" /> <path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5" /> <rect x="3" y="7" width="18" height="4" rx="1" /></svg></span>
-        <h3>Đổi phần thưởng</h3>
-        <p>Đổi tem lấy phần thưởng. Quán tự thiết lập ưu đãi.</p>
+      <figure>
+        <video aria-labelledby="video-caption" controls playsinline preload="none" width="1080" height="1920" poster="/assets/rete/merchant-ja-v12-poster.jpg">
+          <source src="/assets/rete/merchant-ja-v12.mp4" type="video/mp4">
+        </video>
+        <figcaption id="video-caption">Xem cách dùng tại cửa hàng (20 giây, phụ đề tiếng Nhật, không có âm thanh)</figcaption>
+      </figure>
+    </section>
+    <section class="shell steps" aria-labelledby="how">
+      <h2 id="how">Cách dùng tại quầy</h2>
+      <ol>
+        <li><h3>Đặt mã QR cạnh quầy</h3><p>Đặt mã QR của cửa hàng ở nơi khách có thể quét sau khi thanh toán.</p></li>
+        <li><h3>Khách quét mã</h3><p>Khi khách quét mã QR bằng điện thoại, tem sẽ được ghi nhận trong Rete.</p></li>
+        <li><h3>Khách đổi tem lấy quà</h3><p>Cửa hàng chọn số tem và phần thưởng. Ví dụ, 5 tem đổi 1 ly cà phê.</p></li>
+      </ol>
+    </section>
+    <section class="contact" aria-labelledby="contact">
+      <div class="shell">
+        <h2 id="contact">Bạn muốn dùng Rete tại cửa hàng?</h2>
+        <a class="button" href="/vi/contact/?app=Rete&amp;topic=other">Hỏi về việc triển khai Rete</a>
       </div>
-      <div class="feature-card">
-        <span class="feature-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /> <path d="M15 5.764v15" /> <path d="M9 3.236v15" /></svg></span>
-        <h3>Tìm quán</h3>
-        <p>Khám phá các quán tham gia gần bạn trên bản đồ.</p>
-      </div>
-      <div class="feature-card">
-        <span class="feature-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" /></svg></span>
-        <h3>Bảng điều khiển</h3>
-        <p>Quán quản lý tem, phần thưởng và dữ liệu khách hàng tại một nơi.</p>
-      </div>
-    </div>
-  </div>
-
-  <div class="footer-cta fade-in">
-    <h2>Thu thập tem tiếp theo.</h2>
-    <div class="cta">
-      <span class="coming-soon">Coming Soon</span>
-    </div>
-  </div>
-
-  <script>
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) entry.target.classList.add('visible');
-      });
-    }, { threshold: 0.1 });
-    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-  </script>
-  <footer style="text-align:center;padding:24px;color:#555;font-size:12px;">© 2026 Life Hack Tools</footer>
+    </section>
+  </main>
+  <footer><div class="shell">© 2026 Life Hack Tools</div></footer>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f34d6826bcce4460be24fcf34a27f4b7"}'></script><!-- End Cloudflare Web Analytics -->
-
 </body>
 </html>
