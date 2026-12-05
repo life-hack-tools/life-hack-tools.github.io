@@ -71,10 +71,12 @@
 
 
 ## 2026-12-05 Aske PR #264 Web client config handoff
-- [x] Aske運用記録からFirebase Management API/App Check configの受け渡し方法を読み、必要な公開クライアント項目のみローカルignored configへ保存（値をログ・PR・文書へ出さない）
-- [x] endpoint空・emulator overrideなしを検証し、送信ボタンがFirebase初期化前にdisabledになることを確認
-- [x] docs/aske-web-deletion.md、config/aske/README.md、PR本文へ差分・QA結果・将来の実環境QA手順を反映
-- [ ] Functionsデプロイと公開の別承認後、正確なHTTPS endpointを設定し、専用テストアカウントで実App Check/email QA（本作業では実施しない）
+- [x] Aske運用記録から公開Web App/App Check client fieldsをignored mode-0600 configへ受け渡し（値をログ・PR・文書へ出さない）
+- [x] Aske運用記録とFunctions metadataから全12件ACTIVE、submitDeletionCodeのHTTPS/asia-northeast1/path契約を照合
+- [x] 6項目だけを検証してconfig artifactを再生成するscripts/render-aske-web-config.mjsを追加し、同等artifactを一時出力して設定・経路ゲートを検証
+- [x] 現行page-loaded configはendpoint空のままfail closedを確認。GitHub Pages Legacy main:/ merge時自動公開と、承認後の別config PRによる有効化順を記録
+- [x] docs/aske-web-deletion.md、config/aske/README.md、PR本文へ配備読戻し・差分・QA・将来の実環境QA手順を反映
+- [ ] 別途公開承認後、専用dummy accountで実App Check/email/削除QA（実送信・本番ユーザー操作は今回未実施）
 
 ### Review
-Firebase Management APIのSDK configとApp Check recaptchaEnterpriseConfigを、Aske運用記録にある読み取り手順で取得した。gcloud直接読み取りは403だったため、同じ記録が示すFirebase CLI認証のManagement API読み取りへ切り替え、両方HTTP 200で必須フィールドを確認した。実値はignoredなmode 0600ファイルだけにあり、このコミットにも出ていない。submitDeletionCodeは未配備のためendpointを空にしてfail closed、実Attestation・メール・本番ユーザー操作なし。
+Firebase Management APIから取得済みの公開クライアント項目を維持し、Aske運用記録とCloud Functions metadataの読み取りで全12件ACTIVEおよびsubmitDeletionCode URLのHTTPS・project・asia-northeast1・pathを照合した。値は出力せず、rendererが同じ契約を検証してmode-0600 artifactを/private/tmpに生成し、page-loaded configはendpoint空のままfail closedであることを確認した。GitHub PagesはLegacy main:/でmainへのmerge時に自動公開されるため、今回のPRでは設定artifactを含めず、承認後の別PRで有効化する順序を記録した；実リクエスト・メール・本番操作・公開は未実施。
