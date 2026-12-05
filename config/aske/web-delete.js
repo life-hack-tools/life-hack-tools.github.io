@@ -1,0 +1,1 @@
+window.ASKE_DELETE_CONFIG = {"apiKey":"AIzaSyB6WcjIWisjTwWf6NEWgFV4sy--k976G-E","authDomain":"aske-lht.firebaseapp.com","projectId":"aske-lht","appId":"1:826757916446:web:23bb1b46529180ef758b0f","appCheckSiteKey":"6LeFYj8uAAAAAB5kMPgxFmplwV8AoitotGcvg3sd","endpoint":"https://asia-northeast1-aske-lht.cloudfunctions.net/submitDeletionCode"};
