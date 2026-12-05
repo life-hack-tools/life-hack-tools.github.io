@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privacy Policy - Aske - Life Hack Tools</title>
-  <meta name="description" content="Privacy policy for Aske. There is no account, no advertising and no analytics, and workout records stay only on your device.">
+  <meta name="description" content="Privacy policy for Aske. Friend sharing uses an optional anonymous account; workout records stay on your device.">
   <link rel="canonical" href="https://lh.tools/en/privacy/aske/">
   <link rel="alternate" hreflang="ja" href="https://lh.tools/privacy/aske/">
   <link rel="alternate" hreflang="en" href="https://lh.tools/en/privacy/aske/">
@@ -68,13 +68,13 @@
       <h2><span class="num">01</span>Information the app handles (on your device)</h2>
       <p>The app saves the following information <strong>only on your device</strong>.</p>
       <ul><li><strong>Workout records:</strong> dates, exercises, set weight, reps, time and distance, completion status, and an in-progress workout</li><li><strong>Templates and settings:</strong> saved templates, language, rest timer setting, and bar weight</li></ul>
-      <p>This information is not sent to our servers. The app has no account registration or sign-in, and does not use your name, email address, location, contacts, photos, or camera.</p>
+      <p>This information is not sent to our servers. When you first enable friend sharing, a separate anonymous Firebase account is created for sharing. Firebase stores an optional display name, friendships, invitations, and streak data. If you link a recovery email, Firebase Authentication stores that address until account deletion and uses it for account recovery and identity verification when requesting deletion. The app does not use your name, contacts, photos, or camera.</p>
     </div>
     <div class="policy-section fade-in">
       <h2><span class="num">02</span>Communication with outside services</h2>
       <p>The app communicates with outside services only as follows.</p>
       <ul><li><strong>Checking for app updates (Expo, EAS Update):</strong> To check for and receive updates, a randomly generated install ID, the app version, and the OS type are sent to Expo (650 Industries, Inc.).</li><li><strong>Form guide images and videos (Google Cloud Storage):</strong> To show exercise form guides, images and videos are loaded from Google Cloud Storage. Because of how the internet works, connection information such as your IP address reaches Google. The app does not send anything that identifies you in this request.</li></ul>
-      <p>Apart from the above, the app does not send your information to outside parties.</p>
+      <p>If you enable friend sharing, the app also sends a sharing-only anonymous ID, display name, friendships, invitations, and streak data to Firebase. Detailed workout records are not sent.</p>
     </div>
     <div class="policy-section fade-in">
       <h2><span class="num">03</span>Backup and restore</h2>
@@ -83,18 +83,18 @@
     </div>
     <div class="policy-section fade-in">
       <h2><span class="num">04</span>What the app does not collect or use</h2>
-      <p>The app has no advertising, no analytics, no automatic crash reporting, and no in-app purchases.</p>
+      <p>The app does not use advertising, analytics, or in-app purchases. When configured in a production build, crash and app-hang diagnostics are sent to Sentry (Functional Software, Inc.). Events exclude input and screen-interaction breadcrumbs, and user, request, and extra data are removed. We will add Sentry retention details after confirming them.</p>
     </div>
     <div class="policy-section fade-in">
       <h2><span class="num">05</span>Deleting data</h2>
       <p>Data on your device is deleted when you uninstall the app. You can also delete it from within the app with "Reset records on this device".</p>
       <p>Your device's operating-system backup features (such as iCloud or Google backup) may include app data. In that case, delete it through the settings of that feature.</p>
-      <p>We do not store workout records on our servers, so there is no data on our side to delete on request.</p>
+      <p>You can delete the friend-sharing display name, streak, friendships, invitations, Firebase sharing account, and linked credentials in the app or on the <a href="/en/privacy/aske/delete/">Web deletion page</a>. The web page requires a deletion code or identity verification with a recovery email linked in advance. The email link returns you to this page to complete verification. This does not delete workout history, templates, or backups stored on your device.</p>
     </div>
     <div class="policy-section fade-in">
       <h2><span class="num">06</span>Third-party services</h2>
-      <ul><li><strong>Expo (EAS Update):</strong> delivery of app updates</li><li><strong>Google Cloud Storage:</strong> delivery of form guide images and videos</li></ul>
-      <p>These are used only as needed to provide the app. We do not sell or share your information with third parties.</p>
+      <ul><li><strong>Firebase (Google):</strong> anonymous account, display name, friendships, invitations, streak data, and any recovery email linked by the user when friend sharing is used, and App Check request protection</li><li><strong>Expo (EAS Update):</strong> delivery of app updates</li><li><strong>Google Cloud Storage:</strong> delivery of form guide images and videos</li><li><strong>Sentry (Functional Software, Inc.):</strong> crash and hang diagnostics when configured in a production build</li></ul>
+      <p>The app does not initialize Firebase when friend sharing is not used. We will update the information about diagnostic collection and retention after verifying it.</p>
     </div>
     <div class="policy-section fade-in">
       <h2><span class="num">07</span>Children's privacy</h2>

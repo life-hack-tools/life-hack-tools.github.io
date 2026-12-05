@@ -2,3 +2,5 @@
 node_modules/
 .wrangler/
 .dev.vars
+config/aske/web-delete.js
+config/aske/web-delete.source.json

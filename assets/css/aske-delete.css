@@ -1,0 +1,25 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #0a0a0a; color: #f0f0f0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; line-height: 1.8; overflow-x: hidden; }
+a { color: #e8742a; }
+.nav { position: fixed; inset: 0 0 auto; z-index: 5; padding: 14px 24px; background: rgba(10,10,10,.92); border-bottom: 1px solid rgba(255,255,255,.08); display: flex; align-items: center; justify-content: space-between; }
+.nav a { text-decoration: none; color: #bbb; }
+.lang-switch { display: flex; gap: 8px; }
+.lang-switch a { color: #999; border: 1px solid #444; border-radius: 6px; padding: 2px 9px; font-size: 12px; }
+.lang-switch a.active { color: #fff; border-color: #e8742a; }
+.content { width: min(700px, 100%); margin: 0 auto; padding: 100px 24px 60px; }
+h1 { font-size: clamp(28px, 6vw, 40px); line-height: 1.25; margin: 0 0 18px; }
+.intro { color: #aaa; margin: 0 0 24px; }
+.panel { margin: 18px 0; padding: 22px; border: 1px solid #333; border-radius: 12px; background: #121212; }
+.panel h2 { margin: 0 0 8px; font-size: 19px; }
+.panel p { color: #aaa; margin: 8px 0; overflow-wrap: anywhere; }
+.scope { border-left: 3px solid #e8742a; }
+label { display: block; margin: 16px 0 4px; font-weight: 650; }
+input, button { width: 100%; min-height: 48px; border-radius: 7px; font: inherit; }
+input { color: #fff; background: #090909; border: 1px solid #666; padding: 10px 12px; }
+button { margin-top: 12px; border: 0; background: #e8742a; color: #111; font-weight: 700; cursor: pointer; }
+button:disabled { cursor: not-allowed; opacity: .5; }
+#result { min-height: 1.5em; font-size: 14px; }
+.related { color: #aaa; }
+footer { text-align: center; padding: 20px; color: #666; font-size: 12px; }
+@media (max-width: 440px) { .nav { padding: 12px 14px; } .content { padding: 90px 16px 44px; } .panel { padding: 17px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .001ms !important; animation-duration: .001ms !important; } }

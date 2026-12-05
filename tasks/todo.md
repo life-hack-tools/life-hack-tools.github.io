@@ -1,3 +1,19 @@
+## 2026-12-05 Aske Web共有アカウント削除（site #185 integration）
+- [x] Aske Issue #185 / ドラフトPR #186 の契約を確認
+- [x] ja/en/viの削除ページ・App Check Web初期化・環境契約とPrivacy/Support導線を追加
+- [x] 運動履歴・テンプレート・バックアップが残ること、コード/メールをURLやログへ出さないことを明記
+- [x] 旧コード方式の成功/処理中/無効/期限切れ/失敗を、当時のローカルモック画面と3言語で確認。今回の差分ではNode VMモックでコード方式を回帰確認
+- [x] PR #186の既存メール本人確認・nonce発行/確定/status callableを用いたWebフローをja/en/viへ追加。新規Authユーザーはクリーンアップし、Auth creation metadata欠落時は削除処理を止め、本人確認後も削除範囲とチェックボックスで明示確定
+- [x] メールリンクURLをメモリ内で取得後に履歴から除去。メール、リンク、nonceをWeb Storage/cookieへ保存せず、ログ出力なし
+- [x] Node VMモックでメール送信neutral応答、URL除去、既存メール認証、accountHintのマスク表示、明示確定/成功、未登録Authユーザーcleanup・追加情報欠落時のfail closed、期限切れ/再使用リンクの汎用失敗、コード方式/App Checkヘッダー回帰を確認
+- [x] sitemap XML、HTML基本構造、内部リンク、静的チェック、`git diff --check` を確認
+- [x] 承認済みFirebase Web App/App Check client configを既存手順で読み、値はignoredな `config/aske/web-delete.js` のみにmode 0600で用意。service credential/debug tokenなし。Auth domain/App Check登録は運用記録で承認済みを確認
+- [ ] Functions未配備のためsubmitDeletionCode endpointは空のまま。デプロイと公開承認後に正確なasia-northeast1 endpointを設定し、rate-limitなしのabuse運用を確認
+- [ ] ユーザー確認後にマージ・公開URLのHTTP確認（デプロイ・本番Firebase変更なし）
+
+### Review
+サイトPR #264はコードPOST endpointとメール認証Callableを別経路で使う。Compat APIのregion引数が無視されてus-central1に誤送信していたため、app.functions(asia-northeast1)へ修正し、commit 0684940でドラフトを更新。最新Aske #186 head 01228f9のvalidate/firebase CIは成功。demo-aske Auth/Functions/Firestore emulatorをloopbackに限定し、実Chromeでコード削除とメール認証・nonce発行・明示削除を確認した。期限切れnonceはfailed_precondition表示、使用済みメールリンクはINVALID_OOB_CODEの汎用表示、削除後も端末内履歴と相手のアカウントが残った。App Check providerはモックで実attestationは未検証。承認済みFirebase Web/App Checkの公開クライアント値はignoredなmode 0600設定ファイルのみに保存し、endpointは未配備のため空、ページはSDK初期化前にfail closed。実メール・本番ユーザー操作・デプロイ・公開・マージなし。
+
 ## 2026-11-28 ほなびの専用ページ 9 枚と一覧（#238）
 - [x] honabi-app origin/main 783d42f のコードでプライバシーの事実を確認（保存先・通知・Sentry・公開データ・権限・削除）
 - [x] 紹介・プライバシー・サポート × ja/en/vi を Zobo の型で作成。ストアは「近日公開」の仮ボタン、アイコン欄は出さない
@@ -52,3 +68,25 @@
 - [x] アプリの正式「帖」画像へ差し替え、3言語の参照URLに更新識別子を追加
 - [x] 画像寸法・差分・参照先を確認
 - [ ] CEO確認後にマージ、本番の画像を照合
+
+
+## 2026-12-05 Aske PR #264 Web client config handoff
+- [x] Aske運用記録から公開Web App/App Check client fieldsをignored mode-0600 configへ受け渡し（値をログ・PR・文書へ出さない）
+- [x] Aske運用記録とFunctions metadataから全12件ACTIVE、submitDeletionCodeのHTTPS/asia-northeast1/path契約を照合
+- [x] 6項目だけを検証してconfig artifactを再生成するscripts/render-aske-web-config.mjsを追加し、同等artifactを一時出力して設定・経路ゲートを検証
+- [x] 現行page-loaded configはendpoint空のままfail closedを確認。GitHub Pages Legacy main:/ merge時自動公開と、承認後の別config PRによる有効化順を記録
+- [x] docs/aske-web-deletion.md、config/aske/README.md、PR本文へ配備読戻し・差分・QA・将来の実環境QA手順を反映
+- [ ] 別途公開承認後、専用dummy accountで実App Check/email/削除QA（実送信・本番ユーザー操作は今回未実施）
+
+### Review
+Firebase Management APIから取得済みの公開クライアント項目を維持し、Aske運用記録とCloud Functions metadataの読み取りで全12件ACTIVEおよびsubmitDeletionCode URLのHTTPS・project・asia-northeast1・pathを照合した。値は出力せず、rendererが同じ契約を検証してmode-0600 artifactを/private/tmpに生成し、page-loaded configはendpoint空のままfail closedであることを確認した。GitHub PagesはLegacy main:/でmainへのmerge時に自動公開されるため、今回のPRでは設定artifactを含めず、承認後の別PRで有効化する順序を記録した；実リクエスト・メール・本番操作・公開は未実施。
+
+### CI修正・診断値保護（2026-12-05）
+- [x] CI失敗原因は3言語の削除ページにanalytics scriptがなかったこと。認証URLの機微性を優先してタグを加えず、後続項目のとおりcheckerへ安全な除外を追加
+- [x] rendererのJSON/URL parse failureを入力を含まない汎用エラーへ置換し、伏せ字fixtureでエラー出力にmarkerが含まれないことを確認
+- [x] config診断時は生の例外・ファイル内容・diff・未加工CIログを出さない運用メモを記録
+
+### 認証リンク解析非露出（2026-12-05）
+- [x] 既存analytics CIに例外機構はなかったため、3言語の削除ページを明示allowlistで除外し、誤って計測タグを再追加するとCI失敗するよう検査を更新
+- [x] 3ページからBeacon/first-party analyticsを除き、inline bootstrapがURL queryを外部script取得前に消去し、Authリンクをメモリだけでアプリへ渡す
+- [x] 外部JS失敗時のload handler cleanupと正常なmock本人確認→nonce→明示confirm削除を合成リンクで確認。解析タグ/requestなし・画面URL queryなし
