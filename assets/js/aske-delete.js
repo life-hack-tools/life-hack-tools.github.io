@@ -7,9 +7,13 @@
   const emailPanel = document.getElementById('email-delete-panel');
   const config = window.ASKE_DELETE_CONFIG;
   const initialUrl = new URL(window.location.href);
-  const hasEmailAction = initialUrl.searchParams.get('mode') === 'signIn' && initialUrl.searchParams.has('oobCode');
-  const hasEmailFlow = initialUrl.searchParams.get('flow') === 'email-delete';
-  const emailActionUrl = hasEmailAction ? window.location.href : '';
+  const inlineActionUrl = typeof window.__ASKE_DELETE_EMAIL_ACTION_URL__ === 'string' ? window.__ASKE_DELETE_EMAIL_ACTION_URL__ : '';
+  const inlineEmailFlow = window.__ASKE_DELETE_EMAIL_FLOW__ === true;
+  delete window.__ASKE_DELETE_EMAIL_ACTION_URL__;
+  delete window.__ASKE_DELETE_EMAIL_FLOW__;
+  const hasEmailAction = Boolean(inlineActionUrl) || initialUrl.searchParams.get('mode') === 'signIn' || initialUrl.searchParams.has('oobCode');
+  const hasEmailFlow = inlineEmailFlow || initialUrl.searchParams.get('flow') === 'email-delete';
+  const emailActionUrl = inlineActionUrl || (hasEmailAction ? window.location.href : '');
   if (hasEmailAction || hasEmailFlow) window.history.replaceState(null, document.title, window.location.pathname);
   const messages = {
     ja: {

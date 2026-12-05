@@ -6,6 +6,13 @@ import sys
 
 WEB_BEACON = "https://static.cloudflareinsights.com/beacon.min.js"
 EVENT_SCRIPT = "/assets/site-analytics.js"
+# Recovery email action links contain short-lived authentication codes in their URL.
+# These pages intentionally omit all analytics instead of relying on JS URL cleanup.
+NO_ANALYTICS = {
+    "privacy/aske/delete/index.html",
+    "en/privacy/aske/delete/index.html",
+    "vi/privacy/aske/delete/index.html",
+}
 
 
 class ScriptSources(HTMLParser):
@@ -20,12 +27,18 @@ class ScriptSources(HTMLParser):
 
 files = subprocess.check_output(["git", "ls-files", "-z", "*.html"]).split(b"\0")
 failures = []
-counts = {"pages": 0, "redirects": 0}
+counts = {"pages": 0, "redirects": 0, "sensitive_exclusions": 0}
 for filename in filter(None, files):
     file = Path(filename.decode())
     text = file.read_text(encoding="utf-8")
     parser = ScriptSources()
     parser.feed(text)
+    if filename.decode() in NO_ANALYTICS:
+        counts["sensitive_exclusions"] += 1
+        for source in (WEB_BEACON, EVENT_SCRIPT):
+            if parser.sources.count(source):
+                failures.append(f"{file}: sensitive deletion page must not load analytics")
+        continue
     if file.parts[0] == "go":
         counts["redirects"] += 1
         # Redirects load the beacon before leaving, with an existing timeout.
