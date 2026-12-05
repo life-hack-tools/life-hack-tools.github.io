@@ -29,14 +29,15 @@
     if (emailResult) emailResult.textContent = lang.config;
     return;
   }
-  let app; let auth; let appCheck; let emailActionLink = '';
+  let app; let auth; let appCheck; let functions; let emailActionLink = '';
   try {
     app = firebase.apps.length ? firebase.app() : firebase.initializeApp({ apiKey: config.apiKey, authDomain: config.authDomain, projectId: config.projectId, appId: config.appId });
     appCheck = firebase.appCheck(app);
     appCheck.activate(new firebase.appCheck.ReCaptchaEnterpriseProvider(config.appCheckSiteKey), true);
     auth = firebase.auth(app);
+    functions = app.functions('asia-northeast1');
     if (config.authEmulator) auth.useEmulator(config.authEmulator);
-    if (config.functionsEmulator) firebase.functions(app, 'asia-northeast1').useEmulator(new URL(config.functionsEmulator).hostname, Number(new URL(config.functionsEmulator).port));
+    if (config.functionsEmulator) functions.useEmulator(new URL(config.functionsEmulator).hostname, Number(new URL(config.functionsEmulator).port));
     var authReady = auth.setPersistence(firebase.auth.Auth.Persistence.NONE);
   } catch {
     codeResult.textContent = lang.ready;
@@ -62,7 +63,7 @@
   }
 
   async function callable(name, data) {
-    return firebase.functions(app, 'asia-northeast1').httpsCallable(name)(data).then((result) => result.data);
+    return functions.httpsCallable(name)(data).then((result) => result.data);
   }
   function cleanEmailUi() {
     const start = document.getElementById('email-start'); const finish = document.getElementById('email-finish');
