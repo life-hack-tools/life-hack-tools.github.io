@@ -6,6 +6,11 @@
   const codeResult = document.getElementById('result');
   const emailPanel = document.getElementById('email-delete-panel');
   const config = window.ASKE_DELETE_CONFIG;
+  const initialUrl = new URL(window.location.href);
+  const hasEmailAction = initialUrl.searchParams.get('mode') === 'signIn' && initialUrl.searchParams.has('oobCode');
+  const hasEmailFlow = initialUrl.searchParams.get('flow') === 'email-delete';
+  const emailActionUrl = hasEmailAction ? window.location.href : '';
+  if (hasEmailAction || hasEmailFlow) window.history.replaceState(null, document.title, window.location.pathname);
   const messages = {
     ja: {
       ready: '安全な送信設定がありません。コードを送信しないでください。', working: '申請を処理しています…', deleted: '友人共有アカウントの削除が完了しました。端末内のトレーニング履歴は残っています。', pending: '削除処理中です。同じコードでしばらくしてから再確認してください。', invalid: 'コードが無効か期限切れです。コードを確認するか、アプリで再発行してください。', failed: '申請を処理できませんでした。時間をおいてから再度お試しください。', bad: 'コードの形式を確認してください。',
@@ -47,17 +52,15 @@
   }
 
   // Capture an Auth action link only in memory, then immediately scrub the address bar/history.
-  if (auth.isSignInWithEmailLink(window.location.href)) {
-    emailActionLink = window.location.href;
-    window.history.replaceState(null, document.title, window.location.pathname);
+  if (auth.isSignInWithEmailLink(emailActionUrl)) {
+    emailActionLink = emailActionUrl;
     const emailForm = document.getElementById('email-finish-form');
     const startForm = document.getElementById('email-start-form');
     if (emailForm) emailForm.hidden = false;
     if (startForm) startForm.hidden = true;
     const emailResult = document.getElementById('email-result');
     if (emailResult) emailResult.textContent = lang.action;
-  } else if (new URLSearchParams(window.location.search).get('flow') === 'email-delete') {
-    window.history.replaceState(null, document.title, window.location.pathname);
+  } else if (hasEmailFlow) {
     const emailResult = document.getElementById('email-result');
     if (emailResult) emailResult.textContent = lang.verification;
   }

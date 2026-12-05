@@ -13,11 +13,21 @@ if (!sourceArg || !outputArg) {
 const source = path.resolve(root, sourceArg);
 const output = path.resolve(root, outputArg);
 const keys = ['apiKey', 'authDomain', 'projectId', 'appId', 'appCheckSiteKey', 'endpoint'];
-const cfg = JSON.parse(fs.readFileSync(source, 'utf8'));
+let cfg;
+try {
+  cfg = JSON.parse(fs.readFileSync(source, 'utf8'));
+} catch {
+  throw new Error('Config source is not valid JSON; input values are not included.');
+}
 if (Object.keys(cfg).some((key) => !keys.includes(key)) || keys.some((key) => typeof cfg[key] !== 'string' || !cfg[key].trim())) {
   throw new Error('Config must contain only the six required non-empty browser-public fields.');
 }
-const endpoint = new URL(cfg.endpoint);
+let endpoint;
+try {
+  endpoint = new URL(cfg.endpoint);
+} catch {
+  throw new Error('Endpoint is not a valid URL; input values are not included.');
+}
 if (endpoint.protocol !== 'https:' || endpoint.hostname !== 'asia-northeast1-aske-lht.cloudfunctions.net' || endpoint.pathname !== '/submitDeletionCode' || endpoint.search || endpoint.hash || endpoint.username || endpoint.password) {
   throw new Error('Endpoint must be the deployed HTTPS submitDeletionCode function in asia-northeast1.');
 }

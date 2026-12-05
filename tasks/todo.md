@@ -80,3 +80,8 @@
 
 ### Review
 Firebase Management APIから取得済みの公開クライアント項目を維持し、Aske運用記録とCloud Functions metadataの読み取りで全12件ACTIVEおよびsubmitDeletionCode URLのHTTPS・project・asia-northeast1・pathを照合した。値は出力せず、rendererが同じ契約を検証してmode-0600 artifactを/private/tmpに生成し、page-loaded configはendpoint空のままfail closedであることを確認した。GitHub PagesはLegacy main:/でmainへのmerge時に自動公開されるため、今回のPRでは設定artifactを含めず、承認後の別PRで有効化する順序を記録した；実リクエスト・メール・本番操作・公開は未実施。
+
+### CI修正・診断値保護（2026-12-05）
+- [x] CI失敗原因は3言語の削除ページにanalytics scriptがなかったこと。既存タグをno-referrerで追加し、メールリンク/flow queryを設定ゲート前に消す
+- [x] rendererのJSON/URL parse failureを入力を含まない汎用エラーへ置換し、伏せ字fixtureでエラー出力にmarkerが含まれないことを確認
+- [x] config診断時は生の例外・ファイル内容・diff・未加工CIログを出さない運用メモを記録
