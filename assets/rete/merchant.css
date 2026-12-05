@@ -28,3 +28,17 @@ h3{line-height:1.35;margin-bottom:.5rem}
 .contact{background:#e6ebdd;padding-block:2.75rem}
 footer{border:0}
 @media(max-width:46rem){.hero,ol{grid-template-columns:1fr}.hero figure{width:min(100%,20rem);margin-inline:auto}ol{gap:1.25rem}}
+
+h1 span{display:inline-block}
+h1:lang(ja){font-size:clamp(2.1rem,5vw,3.65rem);letter-spacing:0}
+h1:not(:lang(ja)){text-wrap:balance}
+.watch{display:block;width:fit-content;margin-top:1rem;font-weight:700}
+figure{scroll-margin-top:1rem}
+figcaption{margin:0 0 .45rem}
+.contact h2 + p{margin-top:.75rem;max-width:42ch}
+video::cue{background:#13291f;color:white;font-size:clamp(.75rem,3.5vw,.875rem)}
+@media(max-width:46rem){
+  .hero{gap:1.4rem;padding-block:1.5rem}
+  .hero .button{margin-top:1rem}
+  .hero h1:not(:lang(ja)){font-size:clamp(2rem,8vw,2.5rem)}
+}
