@@ -285,6 +285,16 @@
     /* Prefill from the query string, e.g. /vi/contact/?app=Batto&topic=deletion */
     (function prefill() {
       var params = new URLSearchParams(window.location.search);
+      if (params.get('app') === 'Rete' && params.get('topic') === 'rete-merchant') {
+        var topic = document.getElementById('topic');
+        topic.add(new Option('Tư vấn triển khai Rete cho cửa hàng', 'rete-merchant'));
+        document.querySelector('.content h1').textContent = 'Tư vấn triển khai Rete cho cửa hàng';
+        document.querySelector('.intro').textContent = 'Hãy hỏi về cách dùng Rete tại cửa hàng hoặc thời điểm cung cấp dịch vụ. Chúng tôi sẽ trả lời qua email.';
+        document.getElementById('message').placeholder = 'Cho chúng tôi biết loại hình cửa hàng và điều bạn muốn hỏi.';
+        document.querySelectorAll('.lang-switch a').forEach(function (link) {
+          link.search = '?app=Rete&topic=rete-merchant';
+        });
+      }
       ['topic', 'app'].forEach(function (key) {
         var value = params.get(key);
         if (!value) return;
@@ -433,5 +443,6 @@
   <footer style="text-align:center;padding:24px;color:#555;font-size:12px;">© 2026 Life Hack Tools</footer>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f34d6826bcce4460be24fcf34a27f4b7"}'></script><!-- End Cloudflare Web Analytics -->
 
+<script defer src="/assets/site-analytics.js"></script>
 </body>
 </html>

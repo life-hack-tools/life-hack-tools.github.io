@@ -1,0 +1,12 @@
+name = "lh-tools-site-analytics"
+main = "src/index.js"
+compatibility_date = "2026-12-05"
+workers_dev = false
+
+[[routes]]
+pattern = "metrics.lh.tools"
+custom_domain = true
+
+[[analytics_engine_datasets]]
+binding = "ANALYTICS"
+dataset = "lh_tools_site_events"
