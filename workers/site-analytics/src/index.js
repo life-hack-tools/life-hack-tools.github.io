@@ -43,7 +43,12 @@ export default {
       return new Response(null, { status: 400, headers });
     }
 
-    env.ANALYTICS.writeDataPoint({ indexes: [event], blobs: [page, locale, detail] });
+    await env.ANALYTICS.prepare(
+      `INSERT INTO daily_events (day, event, path, locale, store)
+       VALUES (date('now'), ?, ?, ?, ?)
+       ON CONFLICT (day, event, path, locale, store)
+       DO UPDATE SET events = events + 1`
+    ).bind(event, page, locale, detail).run();
     return new Response(null, { status: 204, headers });
   },
 };

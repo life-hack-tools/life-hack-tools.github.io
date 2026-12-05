@@ -7,6 +7,8 @@ workers_dev = false
 pattern = "metrics.lh.tools"
 custom_domain = true
 
-[[analytics_engine_datasets]]
+[[d1_databases]]
 binding = "ANALYTICS"
-dataset = "lh_tools_site_events"
+database_name = "lh-tools-site-analytics"
+database_id = "ccaaa603-bc51-4f21-989e-09f248bbf52d"
+migrations_dir = "migrations"
