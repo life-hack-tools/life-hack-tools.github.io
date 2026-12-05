@@ -285,6 +285,16 @@
     /* Prefill from the query string, e.g. /contact/?app=Batto&topic=deletion */
     (function prefill() {
       var params = new URLSearchParams(window.location.search);
+      if (params.get('app') === 'Rete' && params.get('topic') === 'rete-merchant') {
+        var topic = document.getElementById('topic');
+        topic.add(new Option('Reteの店舗導入相談', 'rete-merchant'));
+        document.querySelector('.content h1').textContent = 'Reteの店舗導入相談';
+        document.querySelector('.intro').textContent = 'お店での使い方や提供状況についてご相談ください。メールでお返事します。';
+        document.getElementById('message').placeholder = '店舗の業種や、相談したいことをお書きください。';
+        document.querySelectorAll('.lang-switch a').forEach(function (link) {
+          link.search = '?app=Rete&topic=rete-merchant';
+        });
+      }
       ['topic', 'app'].forEach(function (key) {
         var value = params.get(key);
         if (!value) return;

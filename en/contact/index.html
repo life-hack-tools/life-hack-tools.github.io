@@ -285,6 +285,16 @@
     /* Prefill from the query string, e.g. /en/contact/?app=Batto&topic=deletion */
     (function prefill() {
       var params = new URLSearchParams(window.location.search);
+      if (params.get('app') === 'Rete' && params.get('topic') === 'rete-merchant') {
+        var topic = document.getElementById('topic');
+        topic.add(new Option('Ask about Rete for your shop', 'rete-merchant'));
+        document.querySelector('.content h1').textContent = 'Ask about Rete for your shop';
+        document.querySelector('.intro').textContent = 'Ask how Rete could work in your shop or when it will be available. We’ll reply by email.';
+        document.getElementById('message').placeholder = 'Tell us what kind of shop you run and what you’d like to know.';
+        document.querySelectorAll('.lang-switch a').forEach(function (link) {
+          link.search = '?app=Rete&topic=rete-merchant';
+        });
+      }
       ['topic', 'app'].forEach(function (key) {
         var value = params.get(key);
         if (!value) return;
