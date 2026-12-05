@@ -2,14 +2,16 @@
 - [x] Aske Issue #185 / ドラフトPR #186 の契約を確認
 - [x] ja/en/viの削除ページ・App Check Web初期化・環境契約とPrivacy/Support導線を追加
 - [x] 運動履歴・テンプレート・バックアップが残ること、コード/メールをURLやログへ出さないことを明記
-- [x] ja/en/viで無効/期限切れ・成功・処理中・失敗の応答表示をChrome headless経由で検証。各送信後コード欄が空、URLにコードなし
-- [x] sitemap XML、HTML基本構造、内部リンク、git diff --checkを確認
-- [ ] PR #186 API側にはApp Check検証、CORS、log-redactionが実装済み。公開Web App/App Check設定と実Endpointが整うまで送信は無効。public endpointに明示IP rate-limitなし、公開前にabuse運用を確認
-- [x] Email Link復旧はPR #186でアプリ/APIに実装済み、Emulatorテストを確認。Webページはコード削除専用で、登録済みメールからの削除はアプリで復旧後に案内
+- [x] 旧コード方式の成功/処理中/無効/期限切れ/失敗を、当時のローカルモック画面と3言語で確認。今回の差分ではNode VMモックでコード方式を回帰確認
+- [x] PR #186の既存メール本人確認・nonce発行/確定/status callableを用いたWebフローをja/en/viへ追加。未登録新規Authユーザーをクリーンアップし、本人確認後も削除範囲とチェックボックスで明示確定
+- [x] メールリンクURLをメモリ内で取得後に履歴から除去。メール、リンク、nonceをWeb Storage/cookieへ保存せず、ログ出力なし
+- [x] Node VMモックでメール送信neutral応答、URL除去、既存メール認証、accountHintのマスク表示、明示確定/成功、未登録・追加情報欠落ユーザーcleanup、期限切れ/再使用リンクの汎用失敗、コード方式/App Checkヘッダー回帰を確認
+- [x] sitemap XML、HTML基本構造、内部リンク、静的チェック、`git diff --check` を確認
+- [ ] 公開前にPR #186の本番Firebase Web App/App Check設定とコードendpointを用意し、Web clientの認証ドメインを許可する。Callable production App Check強制あり。コードendpointには明示IP rate-limitがないためabuse運用を確認
 - [ ] ユーザー確認後にマージ・公開URLのHTTP確認（デプロイ・本番Firebase変更なし）
 
 ### Review
-フォーム送信はFirebase App Check Web tokenを `X-Firebase-AppCheck` に付けてHTTPS endpointへJSON POSTする。現在のAske PRのEmulatorモックではApp Check/CORSが強制されないため、サイトの送信設定は未配置でdisabledのまま。状態遷移検証にはテスト専用ローカルendpointとheadless Chromeを使用し、実データや本番設定には接続していない。登録済みメール方式は実装済みでないため未提供と明記。
+サイトPR #264はコードPOST endpointとメール認証Callableを別経路で使う。コード方式はFirebase App Check Web tokenを `X-Firebase-AppCheck` に付けてJSON POSTし、メール方式はFirebase Authの`Persistence.NONE`とApp Check有効化済みFunctions SDKを用いてPR #186のcallableを呼ぶ。旧QAサーバーが8000/8788番ポートを占有したまま待機していたため終了し、その後はネットワークを使わないNode VMモックでUI状態と送信payloadを確認した。サイトからの実Firebase Emulator / Web App Check attestation /実メール送信は行っていない。demo-aske Emulator はPR #186 headの一時worktreeから起動を試したが、Firebase CLIが要求するJDK 21以上にこのMacが届かず起動不可。Aske PR #186の最新CIはvalidateとfirebaseが成功している。テスト値はexample.test等の架空データのみで、本番設定・実データには接続していない。
 
 ## 2026-11-28 ほなびの専用ページ 9 枚と一覧（#238）
 - [x] honabi-app origin/main 783d42f のコードでプライバシーの事実を確認（保存先・通知・Sentry・公開データ・権限・削除）
