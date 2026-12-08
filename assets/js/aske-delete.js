@@ -116,7 +116,7 @@
   const emailFinish = document.getElementById('email-finish'); const confirmation = document.getElementById('email-confirmation'); const consent = document.getElementById('email-consent');
   let nonce = '';
   let authReadyOk = false;
-  authReady.then(() => { authReadyOk = true; codeButton.disabled = false; sendButton.disabled = false; verifyButton.disabled = false; }).catch(() => {
+  authReady.then(() => { authReadyOk = true; codeResult.textContent = ''; codeButton.disabled = false; sendButton.disabled = false; verifyButton.disabled = false; }).catch(() => {
     codeResult.textContent = lang.ready;
     emailResult.textContent = lang.config;
   });
