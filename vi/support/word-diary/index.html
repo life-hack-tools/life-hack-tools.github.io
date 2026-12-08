@@ -23,6 +23,11 @@
     .policy-section h2 { font-size: 18px; font-weight: 700; margin-bottom: 12px; color: #e0e0e0; display: flex; align-items: center; gap: 10px; }
     .policy-section h2 .num { font-size: 12px; font-weight: 600; color: #dc2626; background: rgba(220,38,38,0.1); border: 1px solid rgba(220,38,38,0.2); border-radius: 6px; padding: 2px 8px; flex-shrink: 0; }
     .policy-section p { font-size: 15px; color: #999; line-height: 1.8; }
+    #account-deletion { scroll-margin-top: 84px; }
+    #account-deletion h3 { font-size: 16px; margin: 16px 0 4px; }
+    #account-deletion ol { padding-inline-start: 24px; color: #999; font-size: 15px; }
+    #account-deletion p + p { margin-top: 8px; }
+    #account-deletion a { color: #f0f0f0; }
     .contact-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 28px; margin-top: 48px; display: flex; align-items: center; gap: 16px; }
     .contact-card .x-icon { width: 48px; height: 48px; background: #fff; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .contact-card .x-icon svg { width: 24px; height: 24px; }
@@ -43,14 +48,29 @@
   <div class="nav">
     <a href="/vi/apps/word-diary/">&larr; Word Diary</a>
     <div class="lang-switch">
-      <a href="/support/word-diary/">JA</a>
-      <a href="/en/support/word-diary/">EN</a>
-      <a href="/vi/support/word-diary/" class="active">VI</a>
+      <a href="/support/word-diary/#account-deletion">JA</a>
+      <a href="/en/support/word-diary/#account-deletion">EN</a>
+      <a href="/vi/support/word-diary/#account-deletion" class="active">VI</a>
     </div>
   </div>
   <div class="content">
     <h1>Hỗ trợ</h1>
     <p class="intro">Trợ giúp và hỗ trợ cho Word Diary</p>
+    <section id="account-deletion" class="policy-section" aria-labelledby="account-deletion-title">
+      <h2 id="account-deletion-title">Xóa tài khoản Word Diary</h2>
+      <p>Nhà phát triển là Life Hack Tools.</p>
+      <h3>Yêu cầu xóa tài khoản qua web</h3>
+      <p>Nếu không dùng được ứng dụng, hãy gửi <a href="/vi/contact/?app=WordDiary&amp;topic=deletion">biểu mẫu yêu cầu xóa tài khoản</a>. Chúng tôi sẽ xóa tài khoản cùng nhật ký và ảnh liên quan trong vòng 30 ngày kể từ khi nhận được yêu cầu.</p>
+      <h3>Xóa tài khoản trong ứng dụng</h3>
+      <ol>
+        <li>Đăng nhập vào Word Diary. Trong phần “TÀI KHOẢN” của mục “Cài đặt”, nhấn “Xóa tài khoản”.</li>
+        <li>Khi thấy thông báo “Xóa tài khoản?”, nhấn “Xóa”.</li>
+        <li>Chọn “Giữ nhật ký trên thiết bị” hoặc “Xóa cả nhật ký trên thiết bị” để bắt đầu xóa tài khoản.</li>
+      </ol>
+      <h3>Dữ liệu bị xóa và thời gian lưu giữ</h3>
+      <p>Khi quá trình xóa trong ứng dụng hoàn tất, nội dung nhật ký và ảnh gắn với tài khoản của bạn sẽ được xóa ngay khỏi máy chủ. Liên kết đăng nhập với Apple hoặc Google cũng được gỡ bỏ. Nếu bạn đăng nhập bằng Apple, chúng tôi cũng thu hồi mã thông báo của Apple.</p>
+      <p>Dữ liệu có thể còn trong bản sao lưu cơ sở dữ liệu tối đa 8 giờ và trong nhật ký vận hành tối đa 90 ngày. Để ngăn việc dùng lại mã thông báo đã cấp trước khi xóa, chúng tôi lưu mã định danh tài khoản đã băm và thời điểm xóa. Bản ghi này không tự động hết hạn.</p>
+    </section>
     <div class="section-label">Câu hỏi thường gặp</div>
     <div class="policy-section fade-in">
       <h2><span class="num">01</span>Ứng dụng không hoạt động</h2>
@@ -60,11 +80,6 @@
       <h2><span class="num">02</span>Dữ liệu của tôi bị mất</h2>
       <p>Nếu bạn cài lại ứng dụng, dữ liệu cục bộ sẽ bị xóa. Nếu đã bật đồng bộ đám mây, hãy đăng nhập để khôi phục dữ liệu.</p>
     </div>
-    <div class="policy-section fade-in">
-      <h2><span class="num">03</span>Tôi muốn xóa tài khoản</h2>
-      <p>Vui lòng liên hệ với chúng tôi bên dưới.</p>
-    </div>
-
     <div class="policy-section fade-in">
       <h2>Liên hệ</h2>
       <p>Nếu các câu trả lời trên không giúp được, vui lòng liên hệ:</p>

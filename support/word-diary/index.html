@@ -23,6 +23,11 @@
     .policy-section h2 { font-size: 18px; font-weight: 700; margin-bottom: 12px; color: #e0e0e0; display: flex; align-items: center; gap: 10px; }
     .policy-section h2 .num { font-size: 12px; font-weight: 600; color: #dc2626; background: rgba(220,38,38,0.1); border: 1px solid rgba(220,38,38,0.2); border-radius: 6px; padding: 2px 8px; flex-shrink: 0; }
     .policy-section p { font-size: 15px; color: #999; line-height: 1.8; }
+    #account-deletion { scroll-margin-top: 84px; }
+    #account-deletion h3 { font-size: 16px; margin: 16px 0 4px; }
+    #account-deletion ol { padding-inline-start: 24px; color: #999; font-size: 15px; }
+    #account-deletion p + p { margin-top: 8px; }
+    #account-deletion a { color: #f0f0f0; }
     .contact-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06); border-radius: 16px; padding: 28px; margin-top: 48px; display: flex; align-items: center; gap: 16px; }
     .contact-card .x-icon { width: 48px; height: 48px; background: #fff; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .contact-card .x-icon svg { width: 24px; height: 24px; }
@@ -43,14 +48,29 @@
   <div class="nav">
     <a href="/apps/word-diary/">&larr; Word Diary</a>
     <div class="lang-switch">
-      <a href="/support/word-diary/" class="active">JA</a>
-      <a href="/en/support/word-diary/">EN</a>
-      <a href="/vi/support/word-diary/">VI</a>
+      <a href="/support/word-diary/#account-deletion" class="active">JA</a>
+      <a href="/en/support/word-diary/#account-deletion">EN</a>
+      <a href="/vi/support/word-diary/#account-deletion">VI</a>
     </div>
   </div>
   <div class="content">
     <h1>サポート</h1>
     <p class="intro">Word Diaryに関するお問い合わせやサポートについて</p>
+    <section id="account-deletion" class="policy-section" aria-labelledby="account-deletion-title">
+      <h2 id="account-deletion-title">Word Diary のアカウント削除</h2>
+      <p>開発元は Life Hack Tools です。</p>
+      <h3>Web から削除を依頼する</h3>
+      <p>アプリを使えない場合は、<a href="/contact/?app=WordDiary&amp;topic=deletion">アカウント削除依頼フォーム</a>からご依頼ください。依頼を受け付けてから 30 日以内にアカウントと関連する日記・写真を削除します。</p>
+      <h3>アプリで削除する</h3>
+      <ol>
+        <li>Word Diary にログインし、「設定」の「ACCOUNT」欄で「アカウントを削除」をタップします。</li>
+        <li>「アカウントを削除しますか？」で「削除する」をタップします。</li>
+        <li>「端末の日記を残す」または「端末の日記も消す」を選ぶと、アカウントの削除が始まります。</li>
+      </ol>
+      <h3>削除されるデータと保持期間</h3>
+      <p>アプリで削除が完了すると、サーバー上のアカウントに紐づく日記の本文と写真がすぐに削除され、Apple または Google ログインとの紐付けが解除されます。Apple でログインしている場合は、Apple のトークンも取り消します。</p>
+      <p>データベースのバックアップに最大 8 時間、運用ログに最大 90 日、データが残ることがあります。削除前に発行されたトークンの再利用を防ぐため、ハッシュ化したアカウント ID と削除日時を記録します。この記録には自動削除期限がありません。</p>
+    </section>
     <div class="section-label">よくある質問</div>
     <div class="policy-section fade-in">
       <h2><span class="num">01</span>アプリが動かない</h2>
@@ -60,11 +80,6 @@
       <h2><span class="num">02</span>データが消えた</h2>
       <p>アプリを再インストールした場合、ローカルデータは削除されます。クラウド同期を有効にしている場合は、ログインすることでデータを復元できます。</p>
     </div>
-    <div class="policy-section fade-in">
-      <h2><span class="num">03</span>アカウントを削除したい</h2>
-      <p>下記のお問い合わせ先にご連絡ください。</p>
-    </div>
-
     <div class="policy-section fade-in">
       <h2>お問い合わせ</h2>
       <p>上記で解決しない場合は、以下からお問い合わせください。</p>
