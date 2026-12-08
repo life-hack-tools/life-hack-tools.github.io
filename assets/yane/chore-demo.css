@@ -38,3 +38,16 @@
 @media (prefers-reduced-motion: reduce) {
   .hero-icon, .hero::before { animation: none; }
 }
+
+.household { padding-top: 56px; padding-bottom: 38px; border-top: 1px solid #302723; }
+.household-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.household-grid article { padding: clamp(18px, 4vw, 26px); border: 1px solid #3b302b; background: #211917; border-radius: 16px; }
+.household-grid h3 { font-size: clamp(18px, 3vw, 23px); margin-bottom: 10px; }
+.household-grid p { color: #c4bbb8; }
+.household-grid a { display: inline-block; margin-top: 14px; color: #ffa17b; text-underline-offset: .25em; }
+.expense-example { margin: 16px 0 0; padding: 12px 14px; border-radius: 9px; background: #161110; color: #e2d8d2; }
+.expense-example dt { font-weight: 700; }
+.expense-example dd { margin: 4px 0 0; }
+@media (max-width: 620px) {
+  .household-grid { grid-template-columns: 1fr; }
+}
