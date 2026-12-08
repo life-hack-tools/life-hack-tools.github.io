@@ -148,6 +148,7 @@
   <link rel="icon" href="/assets/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/yane/chore-demo.css">
 </head>
 <body>
   <div class="nav">
@@ -173,7 +174,24 @@
         <span class="note">Bản Android sắp ra mắt</span>
       </div>
     </div>
+    <a class="demo-link" href="#chore-demo">Xem video 20 giây</a>
   </div>
+
+  <section id="chore-demo" class="section chore-demo" aria-labelledby="chore-demo-heading">
+    <div>
+      <h2 id="chore-demo-heading">Yane nhắc đến lượt ai làm việc nhà</h2>
+      <p>Ví dụ, khi đến lúc lấy đồ giặt vào nhà, hãy chọn việc đã thêm. Yane sẽ nhắn vào nhóm trò chuyện chung để mọi người biết đến lượt ai.</p>
+    </div>
+    <figure>
+      <video controls playsinline preload="none" width="1080" height="1920"
+             poster="/assets/yane/chore-demo-poster.jpg"
+             aria-labelledby="chore-demo-heading" aria-describedby="chore-demo-caption">
+        <source src="/assets/yane/chore-demo-ja.mp4" type="video/mp4">
+        <a href="/assets/yane/chore-demo-ja.mp4">Xem video 20 giây</a>
+      </video>
+      <figcaption id="chore-demo-caption">20 giây · Chữ trên video bằng tiếng Nhật · Không có âm thanh</figcaption>
+    </figure>
+  </section>
 
   <div class="section fade-in">
     <div class="section-title">About</div>

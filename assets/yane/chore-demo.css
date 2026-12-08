@@ -1,0 +1,40 @@
+.hero { min-height: auto; padding-bottom: 56px; }
+.hero .demo-link {
+  position: relative;
+  margin-top: 24px;
+  color: #ffa17b;
+  text-underline-offset: .25em;
+}
+.chore-demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 288px);
+  gap: clamp(24px, 6vw, 64px);
+  align-items: center;
+  padding-top: 24px;
+  padding-bottom: 52px;
+  scroll-margin-top: 20px;
+}
+.chore-demo h2 { margin-bottom: 14px; }
+.chore-demo p { color: #c4bbb8; }
+.chore-demo figure { margin: 0; }
+.chore-demo figcaption { color: #c4bbb8; font-size: 14px; margin-top: 8px; }
+.chore-demo video {
+  width: 100%;
+  height: auto;
+  display: block;
+  aspect-ratio: 9 / 16;
+  background: #211917;
+  border-radius: 16px;
+}
+.chore-demo video:focus-visible, .demo-link:focus-visible {
+  outline: 2px solid #ffa17b;
+  outline-offset: 4px;
+}
+@media (max-width: 620px) {
+  .hero { padding-bottom: 32px; }
+  .chore-demo { grid-template-columns: 1fr; }
+  .chore-demo figure { width: min(100%, 288px); margin-inline: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-icon, .hero::before { animation: none; }
+}
