@@ -12,7 +12,9 @@ NO_ANALYTICS = {
     "privacy/aske/delete/index.html",
     "en/privacy/aske/delete/index.html",
     "vi/privacy/aske/delete/index.html",
+    "privacy/aske/recovery/index.html",
 }
+RECOVERY_PAGE = "privacy/aske/recovery/index.html"
 
 
 class ScriptSources(HTMLParser):
@@ -38,6 +40,11 @@ for filename in filter(None, files):
         for source in (WEB_BEACON, EVENT_SCRIPT):
             if parser.sources.count(source):
                 failures.append(f"{file}: sensitive deletion page must not load analytics")
+        if filename.decode() == RECOVERY_PAGE:
+            if any(parser.sources):
+                failures.append(f"{file}: recovery page must not load external scripts")
+            if "history.replaceState(null, '', window.location.pathname)" not in text:
+                failures.append(f"{file}: recovery page must strip query and fragment from browser history")
         continue
     if file.parts[0] == "go":
         counts["redirects"] += 1
