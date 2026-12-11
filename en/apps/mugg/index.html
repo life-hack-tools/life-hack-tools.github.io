@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mugg - Life Hack Tools</title>
-  <meta name="description" content="Log your favorite cafes.">
+  <meta name="description" content="Find cafés to work from. Save the places you like.">
   <link rel="canonical" href="https://lh.tools/en/apps/mugg/">
   <link rel="alternate" hreflang="ja" href="https://lh.tools/apps/mugg/">
   <link rel="alternate" hreflang="en" href="https://lh.tools/en/apps/mugg/">
   <link rel="alternate" hreflang="vi" href="https://lh.tools/vi/apps/mugg/">
   <link rel="alternate" hreflang="x-default" href="https://lh.tools/apps/mugg/">
   <meta property="og:title" content="Mugg - Life Hack Tools">
-  <meta property="og:description" content="Log your favorite cafes.">
+  <meta property="og:description" content="Find cafés to work from. Save the places you like.">
   <meta property="og:image" content="https://lh.tools/assets/ogp/mugg.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -109,6 +109,7 @@
   <link rel="icon" href="/assets/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/mugg/next-visit.css">
 </head>
 <body>
   <div class="nav">
@@ -123,12 +124,30 @@
   <div class="hero">
     <img src="/assets/icon-mugg.png" alt="Mugg" class="hero-icon">
     <h1>Mugg</h1>
-    <p class="subtitle">Log your favorite cafes.</p>
+    <p class="subtitle">Find cafés to work from. Save the places you like.</p>
     <div class="cta">
       <a href="https://apps.apple.com/jp/app/mugg/id6761840660"><img src="/assets/app-store-badge.svg" alt="Download on the App Store"></a>
       <a href="https://play.google.com/store/apps/details?id=tools.lh.mugg"><img src="/assets/google-play-badge.png" alt="Get it on Google Play"></a>
     </div>
+    <a class="mugg-video-link" href="#intro-video">Watch the 22-second video</a>
   </div>
+
+  <section id="intro-video" class="section mugg-video" aria-labelledby="intro-video-title">
+    <div>
+      <h2 id="intro-video-title">Find a café worth coming back to</h2>
+      <p>With time before her next appointment, she uses Mugg to find a nearby café and check its power and Wi-Fi information. After working by the window, she takes a photo and saves the visit to her own map.</p>
+    </div>
+    <figure>
+      <figcaption id="intro-video-caption">22 seconds · English subtitles · Silent video with Japanese on-screen text</figcaption>
+      <video controls playsinline preload="none" width="1080" height="1920"
+             poster="/assets/mugg/next-visit-poster.jpg"
+             aria-labelledby="intro-video-title" aria-describedby="intro-video-caption">
+        <source src="/assets/mugg/next-visit-ja-v3.mp4" type="video/mp4">
+        <track kind="subtitles" srclang="en" label="English" src="/assets/mugg/next-visit-en.vtt" default>
+      </video>
+      <a class="mugg-video-file" href="/assets/mugg/next-visit-ja-v3.mp4">Open the video file</a>
+    </figure>
+  </section>
 
   <div class="section fade-in">
     <div class="section-title">About</div>
