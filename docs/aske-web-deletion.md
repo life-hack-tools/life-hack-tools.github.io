@@ -37,3 +37,9 @@ The user sees only the masked `accountHint`, then the deletion scope and a requi
 3. Verify the identity, expiry/reuse handling, explicit deletion confirmation, and deletion scope; device workout history and the other participant's account remain. Do not log headers, bodies, links, email addresses, tokens, nonces, or codes.
 
 The current activation change sends no email, makes no production deletion request, and changes no Firebase settings. See [`docs/aske-web-deletion-activation.md`](aske-web-deletion-activation.md) for the automatic publication sequence and revert procedure.
+
+## Apple 連携への対応（Aske #199）
+
+Apple 連携済みの利用者も、Web ではアプリが発行した一回限りの削除コードで本人確認します。サイトから Apple のトークンを受け取ったり、Apple に失効リクエストを送ったりする必要はありません。Aske PR #200 の Functions が、アプリ・Web 共通の削除処理で Apple の認可を失効させてから共有プロフィールを削除します。一時エラー時は Functions 側で処理を再試行できます。
+
+既存メール連携の本人確認フォームと削除処理は継続します。サイトのコード入力・メール確認・最終確認の要素を日英越で照合し、App Check ヘッダーを付ける既存のコード送信を維持していることを確認しました。Apple の実環境では未検証です。
