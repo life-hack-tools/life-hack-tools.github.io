@@ -23,14 +23,6 @@
   background: #15100e;
   border-radius: .75rem;
 }
-.mugg-video .mugg-video-file {
-  display: inline-block;
-  margin-top: .65rem;
-  color: #f2cd96;
-  font-size: .875rem;
-  text-underline-offset: .2em;
-}
-
 @media (max-width: 600px) {
   .mugg-video { grid-template-columns: 1fr; padding-block: 3.5rem; }
   .mugg-video figure { justify-self: center; }
