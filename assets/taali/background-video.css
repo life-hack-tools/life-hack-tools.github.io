@@ -1,0 +1,19 @@
+.hero.has-background { min-height: min(900px, 100svh); isolation: isolate; align-items: stretch; text-align: left; }
+.hero.has-background::before {
+  inset: 0; width: auto; height: auto; z-index: -1; animation: none;
+  background: linear-gradient(90deg, #141611 4%, #141611ee 25%, #1416115c 66%, #1416111a);
+}
+.hero-background { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 74% center; }
+.hero-inner { width: min(100%, 1180px); margin-inline: auto; }
+.hero.has-background .hero-icon { width: 68px; height: 68px; border-radius: 17px; animation: none; margin-bottom: 18px; }
+.hero.has-background .subtitle { color: #fff; }
+.hero.has-background .cta { justify-content: flex-start; }
+.hero-media-controls { position: absolute; right: 24px; bottom: 20px; text-align: right; }
+.hero-media-controls button { min-height: 44px; padding: 0 14px; border: 1px solid #fff8; border-radius: 999px; color: #fff; background: #151614e8; font: inherit; cursor: pointer; }
+.hero-media-credit { color: #eee; background: #151614e8; padding: 2px 5px; font-size: 11px; margin-top: 5px; }
+@media (max-width: 650px) {
+  .hero.has-background { justify-content: flex-end; padding-top: 46svh; padding-bottom: 24px; }
+  .hero.has-background::before { background: linear-gradient(0deg, #141611 12%, #141611ed 32%, #14161133 73%, #14161171); }
+  .hero-background { object-position: 56% 30%; }
+  .hero-media-controls { position: relative; inset: auto; margin-top: 18px; }
+}
