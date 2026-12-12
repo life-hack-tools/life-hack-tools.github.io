@@ -154,25 +154,13 @@
     .about-note { font-size: 13px; color: #666; margin-top: 24px; line-height: 1.7; }
     .feature-icon { color: #e8742a; }
     .feature-icon svg { width: 32px; height: 32px; display: block; }
-      /* hero-layout: 動画があるときは PC 幅で左に文字、右に動画。スマホ幅はボタンの下に動画（Pitto と同じ） */
-    .hero-inner { position: relative; width: 100%; max-width: 960px; display: flex; flex-direction: column; align-items: center; }
-    .hero-text { display: flex; flex-direction: column; align-items: center; }
-    .hero-video { width: min(78%, 280px); margin-top: 40px; }
-    .hero-video video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 20px; border: 1px solid rgba(255,255,255,0.08); background: #111; box-shadow: 0 16px 40px rgba(0,0,0,0.4); }
-    .hero-video p { font-size: 12px; color: #888; text-align: center; margin-top: 10px; line-height: 1.6; }
-    .hero-video p.credit { font-size: 11px; color: #666; margin-top: 4px; }
-    @media (min-width: 900px) {
-      .hero-inner.has-video { display: grid; grid-template-columns: 1fr 280px; gap: 64px; align-items: center; }
-      .hero-inner.has-video .hero-text { align-items: flex-start; text-align: left; }
-      .hero-inner.has-video .cta { justify-content: flex-start; }
-      .hero-inner.has-video .hero-video { width: 100%; margin-top: 0; }
-    }
   </style>
   <noscript><style>.fade-in{opacity:1!important;transform:none!important}</style></noscript>
   <style>@media(prefers-reduced-motion:reduce){.fade-in{opacity:1!important;transform:none!important;transition:none!important}*{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}</style>
   <link rel="icon" href="/assets/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/taali/background-video.css">
 </head>
 <body>
   <div class="nav">
@@ -184,8 +172,9 @@
     </div>
   </div>
 
-  <div class="hero">
-    <div class="hero-inner has-video">
+  <div class="hero has-background">
+    <video class="hero-background" muted playsinline preload="metadata" poster="/assets/taali/background-poster-wide.jpg" aria-hidden="true"></video>
+    <div class="hero-inner">
       <div class="hero-text">
         <img src="/assets/icon-taali.png" alt="Taali" class="hero-icon">
         <h1>Taali</h1>
@@ -199,13 +188,10 @@
           </div>
         </div>
       </div>
-      <div class="hero-video">
-        <video controls playsinline muted preload="none" width="1080" height="1920" poster="/assets/taali/usage-ja-v3-poster.jpg" aria-label="Taaliの使用シーン（音声なし）">
-          <source src="/assets/taali/usage-ja-v3.mp4" type="video/mp4">
-        </video>
-        <p>Taaliの使用シーン（音声なし）</p>
-        <p class="credit">映像: Blender Foundation / Blender Studio のオープンムービー（CC BY）</p>
-      </div>
+    </div>
+    <div class="hero-media-controls">
+      <button type="button" data-pause="背景動画を一時停止" data-replay="もう一度見る" hidden>背景動画を再生</button>
+      <p class="hero-media-credit">映像: Blender Foundation / Blender Studio のオープンムービー（CC BY）</p>
     </div>
   </div>
 
@@ -324,5 +310,6 @@
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f34d6826bcce4460be24fcf34a27f4b7"}'></script><!-- End Cloudflare Web Analytics -->
 
 <script defer src="/assets/site-analytics.js"></script>
+  <script src="/assets/taali/background-video.js"></script>
 </body>
 </html>
