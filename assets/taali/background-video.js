@@ -4,9 +4,12 @@
   const narrow = matchMedia('(max-width: 650px)').matches;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
+  const playLabel = button.textContent;
+  const assetPrefix = video.poster.replace(/-poster-wide\.jpg$/, '');
+
   function syncControl() {
-    button.textContent = video.ended ? 'もう一度見る'
-      : video.paused ? '背景動画を再生' : '背景動画を一時停止';
+    button.textContent = video.ended ? button.dataset.replay
+      : video.paused ? playLabel : button.dataset.pause;
   }
 
   function play() {
@@ -24,9 +27,9 @@
     if (matches) video.pause();
   });
 
-  video.poster = narrow ? '/assets/taali/background-poster.jpg' : video.poster;
-  video.src = narrow ? '/assets/taali/background-hero-portrait.mp4'
-    : '/assets/taali/background-hero-wide.mp4';
+  video.poster = narrow ? `${assetPrefix}-poster.jpg` : video.poster;
+  video.src = narrow ? `${assetPrefix}-hero-portrait.mp4`
+    : `${assetPrefix}-hero-wide.mp4`;
   button.hidden = false;
   if (!reducedMotion.matches) play();
 })();

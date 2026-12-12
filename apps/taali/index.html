@@ -154,31 +154,13 @@
     .about-note { font-size: 13px; color: #666; margin-top: 24px; line-height: 1.7; }
     .feature-icon { color: #e8742a; }
     .feature-icon svg { width: 32px; height: 32px; display: block; }
-    .hero.has-background { min-height: min(900px, 100svh); isolation: isolate; align-items: stretch; text-align: left; }
-    .hero.has-background::before {
-      inset: 0; width: auto; height: auto; z-index: -1; animation: none;
-      background: linear-gradient(90deg, #141611 4%, #141611ee 25%, #1416115c 66%, #1416111a);
-    }
-    .hero-background { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 74% center; }
-    .hero-inner { width: min(100%, 1180px); margin-inline: auto; }
-    .hero.has-background .hero-icon { width: 68px; height: 68px; border-radius: 17px; animation: none; margin-bottom: 18px; }
-    .hero.has-background .subtitle { color: #fff; }
-    .hero.has-background .cta { justify-content: flex-start; }
-    .hero-media-controls { position: absolute; right: 24px; bottom: 20px; text-align: right; }
-    .hero-media-controls button { min-height: 44px; padding: 0 14px; border: 1px solid #fff8; border-radius: 999px; color: #fff; background: #151614e8; font: inherit; cursor: pointer; }
-    .hero-media-credit { color: #eee; background: #151614e8; padding: 2px 5px; font-size: 11px; margin-top: 5px; }
-    @media (max-width: 650px) {
-      .hero.has-background { justify-content: flex-end; padding-top: 46svh; padding-bottom: 24px; }
-      .hero.has-background::before { background: linear-gradient(0deg, #141611 12%, #141611ed 32%, #14161133 73%, #14161171); }
-      .hero-background { object-position: 56% 30%; }
-      .hero-media-controls { position: relative; inset: auto; margin-top: 18px; }
-    }
   </style>
   <noscript><style>.fade-in{opacity:1!important;transform:none!important}</style></noscript>
   <style>@media(prefers-reduced-motion:reduce){.fade-in{opacity:1!important;transform:none!important;transition:none!important}*{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}</style>
   <link rel="icon" href="/assets/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/taali/background-video.css">
 </head>
 <body>
   <div class="nav">
@@ -208,7 +190,7 @@
       </div>
     </div>
     <div class="hero-media-controls">
-      <button type="button" hidden>背景動画を再生</button>
+      <button type="button" data-pause="背景動画を一時停止" data-replay="もう一度見る" hidden>背景動画を再生</button>
       <p class="hero-media-credit">映像: Blender Foundation / Blender Studio のオープンムービー（CC BY）</p>
     </div>
   </div>
