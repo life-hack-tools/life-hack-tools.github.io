@@ -27,6 +27,7 @@ li::marker{font-weight:750}
 h3{line-height:1.35;margin-bottom:.5rem}
 .contact{background:#e6ebdd;padding-block:2.75rem}
 footer{border:0}
+footer a{color:inherit;line-height:2.5}
 @media(max-width:46rem){.hero,ol{grid-template-columns:1fr}.hero figure{width:min(100%,20rem);margin-inline:auto}ol{gap:1.25rem}}
 
 h1 span{display:inline-block}
