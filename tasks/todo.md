@@ -98,3 +98,4 @@ Firebase Management APIから取得済みの公開クライアント項目を維
 - [x] Chrome の幅 320 px・1200 px で ja/en/vi の表示、言語切替、問い合わせフォームの初期値を確認
 
 Play に登録する URL は https://lh.tools/support/word-diary/#account-deletion。Azure CLI で Cosmos DB の定期バックアップ保持 8 時間、Blob の論理削除無効、Application Insights と連携先の対象ログテーブルの保持 90 日を確認した。削除前のトークンの再利用を防ぐ Cosmos DB の記録（ハッシュ化アカウント ID と削除日時）は自動削除期限なし。Web からの依頼対応は受付後 30 日以内。
+- [x] #313 専用リンクの再生、鍵なし・誤鍵と行動計測を検証。
