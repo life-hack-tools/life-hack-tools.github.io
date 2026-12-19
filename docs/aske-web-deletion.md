@@ -37,3 +37,13 @@ The user sees only the masked `accountHint`, then the deletion scope and a requi
 3. Verify the identity, expiry/reuse handling, explicit deletion confirmation, and deletion scope; device workout history and the other participant's account remain. Do not log headers, bodies, links, email addresses, tokens, nonces, or codes.
 
 The current activation change sends no email, makes no production deletion request, and changes no Firebase settings. See [`docs/aske-web-deletion-activation.md`](aske-web-deletion-activation.md) for the automatic publication sequence and revert procedure.
+
+## Apple 連携への対応（Aske #199）
+
+Apple 連携済みの利用者も、Web ではアプリが発行した一回限りの削除コードで本人確認します。サイトから Apple のトークンを受け取ったり、Apple に失効リクエストを送ったりする必要はありません。Aske PR #200 の Functions が、アプリ・Web 共通の削除処理で Apple の認可を失効させてから共有プロフィールを削除します。一時エラー時は Functions 側で処理を再試行できます。
+
+既存メール連携の本人確認フォームと削除処理は継続します。サイトのコード入力・メール確認・最終確認の要素を日英越で照合し、App Check ヘッダーを付ける既存のコード送信を維持していることを確認しました。
+
+分離 QA では、ブラウザの削除コードフォームで合成プロフィールを削除し、別プロフィールが残ることを確認しました。実 Apple 認可の失効は同じ削除処理を使うアプリ内用 callable から、分離 QA のテストプロフィールに対して確認しました。ブラウザフォームから実 Apple 認可を失効させる通し試験と本番 App Check の確認は未実施です。
+
+Aske PR #200 の互換 Functions と Firestore 設定を先に反映し、旧メールとコードによる削除を確認してから、この案内を公開します。このリポジトリの main へのマージは Pages の自動公開を伴います。案内の切り戻しはこの差分を戻す PR で行い、既存の本番 Web 設定と削除 API を維持します。
