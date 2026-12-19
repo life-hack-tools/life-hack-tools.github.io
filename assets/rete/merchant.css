@@ -43,3 +43,8 @@ video::cue{background:#13291f;color:white;font-size:clamp(.75rem,3.5vw,.875rem)}
   .hero .button{margin-top:1rem}
   .hero h1:not(:lang(ja)){font-size:clamp(2rem,8vw,2.5rem)}
 }
+
+.install{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem 1rem;margin-top:1.5rem}
+.install img{display:block}
+.install .status{flex:1 1 13rem;margin:0}
+.contact .help{margin-top:1.25rem}
