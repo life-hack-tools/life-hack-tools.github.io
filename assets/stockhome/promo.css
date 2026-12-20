@@ -1,0 +1,37 @@
+.hero .stockhome-video-link {
+  position: relative;
+  margin-top: 1.5rem;
+  color: #9fe8cf;
+  font-size: 14px;
+  font-weight: 600;
+  text-underline-offset: .2em;
+}
+
+.hero .stockhome-video-link:hover {
+  color: #fff;
+}
+
+.stockhome-video {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+  align-items: center;
+  gap: clamp(1.5rem, 6vw, 4rem);
+  scroll-margin-top: 4rem;
+}
+
+.stockhome-video figure { width: 100%; max-width: 300px; }
+.stockhome-video figcaption { margin-bottom: .65rem; color: #9ab3a8; font-size: .875rem; }
+.stockhome-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  background: #0f1914;
+  border-radius: .75rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+@media (max-width: 600px) {
+  .stockhome-video { grid-template-columns: 1fr; padding-block: 3.5rem; }
+  .stockhome-video figure { justify-self: center; }
+}
