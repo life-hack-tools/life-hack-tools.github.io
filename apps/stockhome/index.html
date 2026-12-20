@@ -122,6 +122,7 @@
   <link rel="icon" href="/assets/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/stockhome/promo.css">
 </head>
 <body>
 
@@ -150,7 +151,25 @@
       <span class="chip">✓ 世帯で共有</span>
       <span class="chip">✓ 日 / EN / VI</span>
     </div>
+    <a class="stockhome-video-link" href="#intro-video">19秒の紹介動画を見る</a>
   </div>
+
+  <!-- Intro Video -->
+  <section id="intro-video" class="section stockhome-video" aria-labelledby="intro-video-title">
+    <div>
+      <div class="section-title">Video</div>
+      <h2 id="intro-video-title">スーパーで、<br>もう迷わない。</h2>
+      <p>おうちで使い切ったら「−」を押すだけ。減ったものは自動で買い物リストに並び、お店で開けば買い忘れも二度買いも防げます。</p>
+    </div>
+    <figure>
+      <figcaption id="intro-video-caption">19秒・日本語・音声なし</figcaption>
+      <video controls muted playsinline preload="none" width="1080" height="1920"
+             poster="/assets/stockhome/promo-v2-poster.jpg"
+             aria-labelledby="intro-video-title" aria-describedby="intro-video-caption">
+        <source src="/assets/stockhome/promo-ja-v2.mp4" type="video/mp4">
+      </video>
+    </figure>
+  </section>
 
   <!-- Problem -> Solution -->
   <div class="section fade-in">
@@ -336,6 +355,7 @@
   <footer style="text-align:center;padding:24px;color:#555;font-size:12px;">© 2026 Life Hack Tools</footer>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f34d6826bcce4460be24fcf34a27f4b7"}'></script><!-- End Cloudflare Web Analytics -->
 
+<script defer src="/assets/stockhome/promo.js"></script>
 <script defer src="/assets/site-analytics.js"></script>
 </body>
 </html>

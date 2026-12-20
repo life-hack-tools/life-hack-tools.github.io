@@ -122,6 +122,7 @@
   <link rel="icon" href="/assets/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/stockhome/promo.css">
 </head>
 <body>
 
@@ -150,7 +151,26 @@
       <span class="chip">✓ Chia sẻ hộ gia đình</span>
       <span class="chip">✓ JA / EN / VI</span>
     </div>
+    <a class="stockhome-video-link" href="#intro-video">Xem video giới thiệu 19 giây</a>
   </div>
+
+  <!-- Intro Video -->
+  <section id="intro-video" class="section stockhome-video" aria-labelledby="intro-video-title">
+    <div>
+      <div class="section-title">Video</div>
+      <h2 id="intro-video-title">Ra siêu thị,<br>không còn phân vân.</h2>
+      <p>Ở nhà dùng xong chỉ cần bấm dấu "−". Đồ sắp hết sẽ tự động hiện trong danh sách mua, mở app tại cửa hàng là biết ngay cần mua gì.</p>
+    </div>
+    <figure>
+      <figcaption id="intro-video-caption">19 giây · Phụ đề tiếng Việt · Video không tiếng, chữ trên màn hình bằng tiếng Nhật</figcaption>
+      <video controls muted playsinline preload="none" width="1080" height="1920"
+             poster="/assets/stockhome/promo-v2-poster.jpg"
+             aria-labelledby="intro-video-title" aria-describedby="intro-video-caption">
+        <source src="/assets/stockhome/promo-ja-v2.mp4" type="video/mp4">
+        <track kind="subtitles" srclang="vi" label="Tiếng Việt" src="/assets/stockhome/promo-v2-vi.vtt" default>
+      </video>
+    </figure>
+  </section>
 
   <!-- Problem -> Solution -->
   <div class="section fade-in">
@@ -336,6 +356,7 @@
   <footer style="text-align:center;padding:24px;color:#555;font-size:12px;">© 2026 Life Hack Tools</footer>
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f34d6826bcce4460be24fcf34a27f4b7"}'></script><!-- End Cloudflare Web Analytics -->
 
+<script defer src="/assets/stockhome/promo.js"></script>
 <script defer src="/assets/site-analytics.js"></script>
 </body>
 </html>
