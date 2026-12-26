@@ -161,6 +161,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/taali/background-video.css">
+  <link rel="stylesheet" href="/assets/taali/promo.css">
 </head>
 <body>
   <div class="nav">
@@ -182,11 +183,9 @@
         <p class="subtitle">Trình phát cho buổi tập nhảy hay nhạc cụ, chỉ phát đoạn bạn muốn của mỗi bài, theo thứ tự bạn muốn.</p>
         <div class="cta">
           <a href="/go/taali/app-store/" rel="nofollow"><img src="/assets/app-store-badge.svg" alt="Tải trên App Store"></a>
-          <div class="store-soon">
-            <span class="badge-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>Google Play</span>
-            <span class="note">Bản Android sắp ra mắt</span>
-          </div>
+          <a href="/go/taali/google-play/" rel="nofollow"><img src="/assets/google-play-badge.png" alt="Tải xuống trên Google Play"></a>
         </div>
+        <a class="taali-video-link" href="#intro-video">Xem video giới thiệu 19 giây</a>
       </div>
     </div>
     <div class="hero-media-controls">
@@ -194,6 +193,24 @@
       <p class="hero-media-credit">Hình ảnh: phim mở của Blender Foundation / Blender Studio (CC BY)</p>
     </div>
   </div>
+
+  <!-- Intro Video -->
+  <section id="intro-video" class="section taali-video" aria-labelledby="intro-video-title">
+    <div>
+      <div class="section-title">Video</div>
+      <h2 id="intro-video-title">Không còn phải chờ<br>đoạn mở đầu dài.</h2>
+      <p>Chỉ cần chạm "Từ đây" và "Đến đây" để lặp đúng đoạn điệp khúc, hoặc nối nhiều bài thành liên khúc theo đúng thứ tự bạn muốn tập.</p>
+    </div>
+    <figure>
+      <figcaption id="intro-video-caption">19 giây · Phụ đề tiếng Việt · Video không tiếng có chữ tiếng Nhật</figcaption>
+      <video controls muted playsinline preload="none" width="1080" height="1920"
+             poster="/assets/taali/promo-su-poster.jpg"
+             aria-labelledby="intro-video-title" aria-describedby="intro-video-caption">
+        <source src="/assets/taali/promo-su-ja.mp4" type="video/mp4">
+        <track kind="subtitles" srclang="vi" label="Tiếng Việt" src="/assets/taali/promo-su-vi.vtt" default>
+      </video>
+    </figure>
+  </section>
 
   <div class="section fade-in">
     <div class="section-title">About</div>
@@ -269,7 +286,7 @@
       <div class="feature-card">
         <span class="feature-icon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
         <h3>Chế độ tệp</h3>
-        <p>Chọn tệp âm thanh có sẵn trên thiết bị rồi luyện tập với cùng đoạn, lặp, medley và đổi tốc độ, kèm dấu nhịp và căn theo đầu ô nhịp. Tệp không bị gửi ra khỏi thiết bị. Từ Taali 1.2.0 trên iPhone, Chế độ tệp tiếp tục phát khi bạn khóa màn hình hoặc chuyển sang ứng dụng khác. Hoạt động trực tiếp hiển thị đoạn đang phát trên Màn hình khóa và trên Dynamic Island ở các mẫu iPhone hỗ trợ. Bạn có thể tắt hiển thị này ngay trên màn hình phát. Chế độ YouTube tạm dừng khi bạn rời ứng dụng. Phiên bản 1.2.0 cũng sửa lỗi hiển thị đoạn đang phát.</p>
+        <p>Chọn tệp âm thanh có sẵn trên thiết bị rồi luyện tập với cùng đoạn, lặp, medley và đổi tốc độ, kèm dấu nhịp và căn theo đầu ô nhịp. Tệp chỉ nằm trên thiết bị và tiếp tục phát trong nền ngay cả khi khóa màn hình (trên các mẫu iPhone hỗ trợ còn có thể hiện trên Màn hình khóa và Dynamic Island, bật/tắt tùy ý). Chế độ YouTube tạm dừng khi bạn rời ứng dụng.</p>
       </div>
     </div>
     <p class="about-note">Ở chế độ YouTube, Taali không lưu hay ghép âm thanh. Ứng dụng chỉ điều khiển vị trí phát của trình phát YouTube chính thức nên lượt xem vẫn được tính bình thường. Ở chế độ tệp, các tệp âm thanh bạn chọn chỉ nằm trên thiết bị và không bao giờ được tải lên. Chỉ dùng tệp bạn được phép phát. Chế độ tệp không hiển thị trình phát YouTube nên không có quảng cáo YouTube ở đó (ở chế độ YouTube, quảng cáo vẫn có thể xuất hiện dù có YouTube Premium).</p>
@@ -289,10 +306,7 @@
     <h2>Buổi tập, gọn gàng.</h2>
     <div class="cta">
       <a href="/go/taali/app-store/" rel="nofollow"><img src="/assets/app-store-badge.svg" alt="Tải trên App Store"></a>
-      <div class="store-soon">
-        <span class="badge-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></svg>Google Play</span>
-        <span class="note">Bản Android sắp ra mắt</span>
-      </div>
+      <a href="/go/taali/google-play/" rel="nofollow"><img src="/assets/google-play-badge.png" alt="Tải xuống trên Google Play"></a>
     </div>
   </div>
 

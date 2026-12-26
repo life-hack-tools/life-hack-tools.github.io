@@ -1,0 +1,38 @@
+.hero .taali-video-link {
+  position: relative;
+  display: inline-block;
+  margin-top: 1.5rem;
+  color: #f6b384;
+  font-size: 14px;
+  font-weight: 600;
+  text-underline-offset: .2em;
+}
+
+.hero .taali-video-link:hover {
+  color: #fff;
+}
+
+.taali-video {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+  align-items: center;
+  gap: clamp(1.5rem, 6vw, 4rem);
+  scroll-margin-top: 4rem;
+}
+
+.taali-video figure { width: 100%; max-width: 300px; }
+.taali-video figcaption { margin-bottom: .65rem; color: #b9a495; font-size: .875rem; }
+.taali-video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  background: #14100d;
+  border-radius: .75rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+@media (max-width: 600px) {
+  .taali-video { grid-template-columns: 1fr; padding-block: 3.5rem; }
+  .taali-video figure { justify-self: center; }
+}
