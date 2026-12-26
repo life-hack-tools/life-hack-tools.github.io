@@ -11,9 +11,20 @@
 .hero-media-controls { position: absolute; right: 24px; bottom: 20px; text-align: right; }
 .hero-media-controls button { min-height: 44px; padding: 0 14px; border: 1px solid #fff8; border-radius: 999px; color: #fff; background: #151614e8; font: inherit; cursor: pointer; }
 .hero-media-credit { color: #eee; background: #151614e8; padding: 2px 5px; font-size: 11px; margin-top: 5px; }
-@media (max-width: 650px) {
-  .hero.has-background { justify-content: flex-end; padding-top: 46svh; padding-bottom: 24px; }
-  .hero.has-background::before { background: linear-gradient(0deg, #141611 12%, #141611ed 32%, #14161133 73%, #14161171); }
-  .hero-background { object-position: 56% 30%; }
-  .hero-media-controls { position: relative; inset: auto; margin-top: 18px; }
+.hero .tagline span { white-space: nowrap; }
+@media (max-width: 800px) {
+  .hero.has-background { min-height: auto; justify-content: flex-start; padding: 68px 0 36px; background: #141611; }
+  .hero.has-background::before { content: none; }
+  .hero-background { position: static; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: contain; }
+  .hero-media-controls { position: static; order: 1; margin: 20px 20px 0; text-align: left; }
+  .hero-media-controls button { position: absolute; top: 76px; left: 10px; font-size: 13px; }
+  .hero-media-credit { padding: 0; color: #bdbdbd; }
+  .hero-inner { padding: 22px 20px 0; }
+  .hero-text { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 14px; }
+  .hero.has-background .hero-icon { width: 50px; height: 50px; margin: 0; border-radius: 12px; }
+  .hero h1 { margin: 0; }
+  .hero-text > :nth-child(n+3) { grid-column: 1 / -1; }
+  .hero .tagline { margin-top: 18px; text-wrap: balance; }
+  .hero.has-background .subtitle { margin-bottom: 22px; }
+  .hero.has-background .taali-video-link { justify-self: start; }
 }

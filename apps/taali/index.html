@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Taali 曲の都合より、こっちの都合。 - Life Hack Tools</title>
+  <title>Taali｜ダンス・楽器練習のための区間ループ再生アプリ | LHTz</title>
   <meta name="description" content="流したい所だけ、流したい順に。曲ごとに始まりと終わりを決めて、ループ・メドレー再生。前へ／次へのかんたん操作、テンポ変更に対応。ダンス・歌・楽器の練習に。YouTubeの動画（公式プレイヤーでそのまま再生、ダウンロードしない）と、スマホの音声ファイル（ファイルモード）で使えます。">
-  <meta property="og:title" content="Taali 曲の都合より、こっちの都合。 - Life Hack Tools">
+  <meta property="og:title" content="Taali｜ダンス・楽器練習のための区間ループ再生アプリ | LHTz">
   <meta property="og:description" content="流したい所だけ、流したい順に。ループ、テンポ変更、メドレー。YouTubeの動画と、スマホの音声ファイルで使えます。">
   <meta property="og:image" content="https://lh.tools/assets/ogp/taali.png">
   <meta property="og:image:width" content="1200">
@@ -68,12 +68,18 @@
     @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
     .hero h1 { font-size: clamp(36px, 8vw, 56px); font-weight: 800; letter-spacing: -1px; margin-bottom: 12px; position: relative; }
     .hero .tagline { font-size: clamp(24px, 5.5vw, 34px); font-weight: 800; color: #f0f0f0; line-height: 1.35; margin-bottom: 12px; position: relative; }
+    .hero h1 span { display: block; font-size: 14px; font-weight: 600; color: #ccc; letter-spacing: normal; line-height: 1.5; }
     .hero .subtitle { font-size: clamp(16px, 3vw, 20px); color: #888; margin-bottom: 40px; max-width: 30em; position: relative; }
     .cta { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; align-items: flex-start; position: relative; }
     .cta a { transition: opacity 0.2s; }
     .cta a:hover { opacity: 0.8; }
-    .cta img { height: 50px; }
-    .cta img[src*="google-play"] { height: 74px; margin: -12px 0; }
+    .cta img { display: block; height: 50px; }
+    .cta img[src*="google-play"] { height: 65px; margin: -7.5px 0; }
+    @media (max-width: 480px) {
+      .cta { gap: 10px; }
+      .cta img { height: 40px; }
+      .cta img[src*="google-play"] { height: 52px; margin: -6px 0; }
+    }
     .store-soon {
       display: inline-flex; flex-direction: column; align-items: center; gap: 6px;
     }
@@ -122,7 +128,7 @@
     .feature-card:hover { transform: translateY(-4px); border-color: rgba(232,116,42,0.3); background: rgba(255,255,255,0.06); }
     .feature-icon { font-size: 32px; margin-bottom: 16px; display: block; }
     .feature-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
-    .feature-card p { font-size: 14px; color: #777; line-height: 1.6; }
+    .feature-card p { font-size: 14px; color: #aaa; line-height: 1.6; }
     .screenshots { padding: 80px 0; overflow: hidden; }
     .screenshots .section-title, .screenshots h2 { text-align: center; padding: 0 24px; }
     .screenshot-scroll {
@@ -151,7 +157,7 @@
     .feature-icon { color: #e8742a; }
     .feature-icon svg { width: 32px; height: 32px; display: block; }
   
-    .about-note { font-size: 13px; color: #666; margin-top: 24px; line-height: 1.7; }
+    .about-note { font-size: 13px; color: #999; margin-top: 24px; line-height: 1.7; }
     .feature-icon { color: #e8742a; }
     .feature-icon svg { width: 32px; height: 32px; display: block; }
   </style>
@@ -178,12 +184,12 @@
     <div class="hero-inner">
       <div class="hero-text">
         <img src="/assets/icon-taali.png" alt="Taali" class="hero-icon">
-        <h1>Taali</h1>
-        <p class="tagline">曲の都合より、こっちの都合。</p>
-        <p class="subtitle">ダンスや楽器の練習で、曲の流したい所だけを流したい順に流せるプレイヤーです。</p>
+        <h1>Taali <span>区間ループ練習プレイヤー</span></h1>
+        <p class="tagline"><span>曲の都合より、</span><wbr><span>こっちの都合。</span></p>
+        <p class="subtitle">ダンスや楽器の練習に。サビだけを繰り返したり、好きな順に並べてメドレーにしたりできます。</p>
         <div class="cta">
-          <a href="/go/taali/app-store/" rel="nofollow"><img src="/assets/app-store-badge.svg" alt="App Store でダウンロード"></a>
-          <a href="/go/taali/google-play/" rel="nofollow"><img src="/assets/google-play-badge.png" alt="Google Play で手に入れよう"></a>
+          <a href="/go/taali/app-store/" rel="nofollow"><img src="/assets/app-store-ja-jp.svg" alt="App Store でダウンロード"></a>
+          <a href="/go/taali/google-play/" rel="nofollow"><img src="/assets/google-play-ja.png" alt="Google Play で手に入れよう"></a>
         </div>
         <a class="taali-video-link" href="#intro-video">19秒の紹介動画を見る</a>
       </div>
@@ -305,8 +311,8 @@
   <div class="footer-cta fade-in">
     <h2>今日の練習は、これで。</h2>
     <div class="cta">
-      <a href="/go/taali/app-store/" rel="nofollow"><img src="/assets/app-store-badge.svg" alt="App Store でダウンロード"></a>
-      <a href="/go/taali/google-play/" rel="nofollow"><img src="/assets/google-play-badge.png" alt="Google Play で手に入れよう"></a>
+      <a href="/go/taali/app-store/" rel="nofollow"><img src="/assets/app-store-ja-jp.svg" alt="App Store でダウンロード"></a>
+      <a href="/go/taali/google-play/" rel="nofollow"><img src="/assets/google-play-ja.png" alt="Google Play で手に入れよう"></a>
     </div>
   </div>
 
