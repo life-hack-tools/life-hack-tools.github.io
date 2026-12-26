@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Zobo - Life Hack Tools</title>
-  <meta name="description" content="出かける前の「あれ、やったっけ」をなくす。パスポート、火の元、戸締まりなど、今日だけの例外を一言で知らせる忘れ物チェックリスト。">
-  <meta property="og:title" content="Zobo - Life Hack Tools">
-  <meta property="og:description" content="鍵・財布・スマホは忘れない。忘れるのは「いつもと違う日の、いつも持たない物」。今日の例外だけを一言で。">
+  <title>Zobo｜確認時刻が残る忘れ物・戸締まりチェックリスト | LHTz</title>
+  <meta name="description" content="「鍵、かけたっけ？」出先でも確認した時刻を見返せる、忘れ物と戸締まりのチェックリストです。">
+  <meta property="og:title" content="Zobo｜確認時刻が残る忘れ物・戸締まりチェックリスト | LHTz">
+  <meta property="og:description" content="「鍵、かけたっけ？」出先でも確認した時刻を見返せる、忘れ物と戸締まりのチェックリストです。">
   <meta property="og:image" content="https://lh.tools/assets/ogp/zobo.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -67,12 +67,18 @@
     }
     @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
     .hero h1 { font-size: clamp(36px, 8vw, 56px); font-weight: 800; letter-spacing: -1px; margin-bottom: 12px; position: relative; }
+    .hero h1 span { display: block; font-size: 14px; font-weight: 600; color: #ccc; letter-spacing: normal; line-height: 1.5; }
     .hero .subtitle { font-size: clamp(16px, 3vw, 20px); color: #888; margin-bottom: 40px; position: relative; }
     .cta { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; align-items: flex-start; position: relative; }
     .cta a { transition: opacity 0.2s; }
     .cta a:hover { opacity: 0.8; }
-    .cta img { height: 50px; }
-    .cta img[src*="google-play"] { height: 74px; margin: -12px 0; }
+    .cta img { display: block; height: 50px; }
+    .cta img[src*="google-play"] { height: 65px; margin: -7.5px 0; }
+    @media (max-width: 480px) {
+      .cta { gap: 10px; }
+      .cta img { height: 40px; }
+      .cta img[src*="google-play"] { height: 52px; margin: -6px 0; }
+    }
     .store-soon {
       display: inline-flex; flex-direction: column; align-items: center; gap: 6px;
     }
@@ -121,7 +127,7 @@
     .feature-card:hover { transform: translateY(-4px); border-color: rgba(127,163,199,0.3); background: rgba(255,255,255,0.06); }
     .feature-icon { font-size: 32px; margin-bottom: 16px; display: block; }
     .feature-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
-    .feature-card p { font-size: 14px; color: #777; line-height: 1.6; }
+    .feature-card p { font-size: 14px; color: #aaa; line-height: 1.6; }
     .screenshots { padding: 80px 0; overflow: hidden; }
     .screenshots .section-title, .screenshots h2 { text-align: center; padding: 0 24px; }
     .screenshot-scroll {
@@ -150,7 +156,7 @@
     .feature-icon { color: #7fa3c7; }
     .feature-icon svg { width: 32px; height: 32px; display: block; }
   
-    .about-note { font-size: 13px; color: #666; margin-top: 24px; line-height: 1.7; }
+    .about-note { font-size: 13px; color: #999; margin-top: 24px; line-height: 1.7; }
     .feature-icon { color: #7fa3c7; }
     .feature-icon svg { width: 32px; height: 32px; display: block; }
       /* hero-layout: 動画があるときは PC 幅で左に文字、右に動画。スマホ幅はボタンの下に動画（Pitto と同じ） */
@@ -159,7 +165,7 @@
     .hero-video { width: min(78%, 280px); margin-top: 40px; }
     .hero-video video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 20px; border: 1px solid rgba(255,255,255,0.08); background: #111; box-shadow: 0 16px 40px rgba(0,0,0,0.4); }
     .hero-video p { font-size: 12px; color: #888; text-align: center; margin-top: 10px; line-height: 1.6; }
-    .hero-video p.credit { font-size: 11px; color: #666; margin-top: 4px; }
+    .hero-video p.credit { font-size: 11px; color: #999; margin-top: 4px; }
     @media (min-width: 900px) {
       .hero-inner.has-video { display: grid; grid-template-columns: 1fr 280px; gap: 64px; align-items: center; }
       .hero-inner.has-video .hero-text { align-items: flex-start; text-align: left; }
@@ -187,11 +193,11 @@
     <div class="hero-inner has-video">
       <div class="hero-text">
         <img src="/assets/icon-zobo.png" alt="Zobo" class="hero-icon">
-        <h1>Zobo</h1>
-        <p class="subtitle">パスポートや戸締まりなど「今日だけの例外」を一覧にし、確認した時刻まで残す出かける前のチェックリストです。</p>
+        <h1>Zobo <span>お出かけ前のチェックリスト</span></h1>
+        <p class="subtitle">「鍵、かけたっけ？」<br>出先でも、確認した時刻を見返せます。</p>
         <div class="cta">
-          <a href="/go/zobo/app-store/" rel="nofollow"><img src="/assets/app-store-badge.svg" alt="App Store でダウンロード"></a>
-          <a href="/go/zobo/google-play/" rel="nofollow"><img src="/assets/google-play-badge.png" alt="Google Play で手に入れよう"></a>
+          <a href="/go/zobo/app-store/" rel="nofollow"><img src="/assets/app-store-ja-jp.svg" alt="App Store でダウンロード"></a>
+          <a href="/go/zobo/google-play/" rel="nofollow"><img src="/assets/google-play-ja.png" alt="Google Play で手に入れよう"></a>
         </div>
       </div>
       <div class="hero-video">
@@ -207,7 +213,7 @@
     <div class="section-title">About</div>
     <h2>全部は載せない。<br>今日の例外だけ。</h2>
     <p>
-      鍵・財布・スマホは、誰も忘れません。忘れるのは「いつもと違う日の、いつも持たない物」。Zoboは、パスポートや火の元、戸締まりなど、その日だけのことを一言でお知らせする、出かける前のチェックリストアプリです。アカウント登録も広告もなく、データは端末の中だけに保存されます。
+      旅行の日はパスポートと戸締まり。雨の日は折りたたみ傘。出かける前に必要なものだけを選び、確認したらタップ。駅で気になったら、チェックした時刻を見返せます。登録不要・広告なしで、記録は端末内に保存されます。
     </p>
     <p class="about-note">※ マスコットは赤ちゃんゾウのZoboくん。「象は忘れない」から。</p>
   </div>
@@ -302,8 +308,8 @@
   <div class="footer-cta fade-in">
     <h2>今日は、これだけ。</h2>
     <div class="cta">
-      <a href="/go/zobo/app-store/" rel="nofollow"><img src="/assets/app-store-badge.svg" alt="App Store でダウンロード"></a>
-      <a href="/go/zobo/google-play/" rel="nofollow"><img src="/assets/google-play-badge.png" alt="Google Play で手に入れよう"></a>
+      <a href="/go/zobo/app-store/" rel="nofollow"><img src="/assets/app-store-ja-jp.svg" alt="App Store でダウンロード"></a>
+      <a href="/go/zobo/google-play/" rel="nofollow"><img src="/assets/google-play-ja.png" alt="Google Play で手に入れよう"></a>
     </div>
   </div>
 

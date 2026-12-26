@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Zobo - Life Hack Tools</title>
-  <meta name="description" content="Nobody forgets their keys, wallet, or phone. Zobo tells you only what's different today, such as your passport, stove, and door lock, in one line.">
-  <meta property="og:title" content="Zobo - Life Hack Tools">
-  <meta property="og:description" content="You never forget your keys. You forget what's different today. Zobo shows only that.">
+  <title>Zobo – Packing and leaving home checklist with timestamps | LHTz</title>
+  <meta name="description" content="Did I lock the door? Check your packing list and see when you checked each item, even after you leave.">
+  <meta property="og:title" content="Zobo – Packing and leaving home checklist with timestamps | LHTz">
+  <meta property="og:description" content="Did I lock the door? Check your packing list and see when you checked each item, even after you leave.">
   <meta property="og:image" content="https://lh.tools/assets/ogp/zobo.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -67,12 +67,18 @@
     }
     @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
     .hero h1 { font-size: clamp(36px, 8vw, 56px); font-weight: 800; letter-spacing: -1px; margin-bottom: 12px; position: relative; }
+    .hero h1 span { display: block; font-size: 14px; font-weight: 600; color: #ccc; letter-spacing: normal; line-height: 1.5; }
     .hero .subtitle { font-size: clamp(16px, 3vw, 20px); color: #888; margin-bottom: 40px; position: relative; }
     .cta { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; align-items: flex-start; position: relative; }
     .cta a { transition: opacity 0.2s; }
     .cta a:hover { opacity: 0.8; }
-    .cta img { height: 50px; }
+    .cta img { display: block; height: 50px; }
     .cta img[src*="google-play"] { height: 74px; margin: -12px 0; }
+    @media (max-width: 480px) {
+      .cta { gap: 10px; }
+      .cta img { height: 40px; }
+      .cta img[src*="google-play"] { height: 59px; margin: -9.5px 0; }
+    }
     .store-soon {
       display: inline-flex; flex-direction: column; align-items: center; gap: 6px;
     }
@@ -121,7 +127,7 @@
     .feature-card:hover { transform: translateY(-4px); border-color: rgba(127,163,199,0.3); background: rgba(255,255,255,0.06); }
     .feature-icon { font-size: 32px; margin-bottom: 16px; display: block; }
     .feature-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
-    .feature-card p { font-size: 14px; color: #777; line-height: 1.6; }
+    .feature-card p { font-size: 14px; color: #aaa; line-height: 1.6; }
     .screenshots { padding: 80px 0; overflow: hidden; }
     .screenshots .section-title, .screenshots h2 { text-align: center; padding: 0 24px; }
     .screenshot-scroll {
@@ -150,7 +156,7 @@
     .feature-icon { color: #7fa3c7; }
     .feature-icon svg { width: 32px; height: 32px; display: block; }
   
-    .about-note { font-size: 13px; color: #666; margin-top: 24px; line-height: 1.7; }
+    .about-note { font-size: 13px; color: #999; margin-top: 24px; line-height: 1.7; }
     .feature-icon { color: #7fa3c7; }
     .feature-icon svg { width: 32px; height: 32px; display: block; }
       /* hero-layout: 動画があるときは PC 幅で左に文字、右に動画。スマホ幅はボタンの下に動画（Pitto と同じ） */
@@ -159,7 +165,7 @@
     .hero-video { width: min(78%, 280px); margin-top: 40px; }
     .hero-video video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 20px; border: 1px solid rgba(255,255,255,0.08); background: #111; box-shadow: 0 16px 40px rgba(0,0,0,0.4); }
     .hero-video p { font-size: 12px; color: #888; text-align: center; margin-top: 10px; line-height: 1.6; }
-    .hero-video p.credit { font-size: 11px; color: #666; margin-top: 4px; }
+    .hero-video p.credit { font-size: 11px; color: #999; margin-top: 4px; }
     @media (min-width: 900px) {
       .hero-inner.has-video { display: grid; grid-template-columns: 1fr 280px; gap: 64px; align-items: center; }
       .hero-inner.has-video .hero-text { align-items: flex-start; text-align: left; }
@@ -187,8 +193,8 @@
     <div class="hero-inner has-video">
       <div class="hero-text">
         <img src="/assets/icon-zobo.png" alt="Zobo" class="hero-icon">
-        <h1>Zobo</h1>
-        <p class="subtitle">A pre-departure checklist that shows only what's different today—like your passport and door lock—and timestamps every check.</p>
+        <h1>Zobo <span>Before-you-go checklist</span></h1>
+        <p class="subtitle">Did I lock the door? Check your packing list and see when you checked each item, even after you leave.</p>
         <div class="cta">
           <a href="/go/zobo/app-store/" rel="nofollow"><img src="/assets/app-store-badge.svg" alt="Download on the App Store"></a>
           <a href="/go/zobo/google-play/" rel="nofollow"><img src="/assets/google-play-badge.png" alt="Get it on Google Play"></a>
@@ -208,7 +214,7 @@
     <div class="section-title">About</div>
     <h2>It doesn't list everything.<br>Only what's different today.</h2>
     <p>
-      Nobody forgets their keys, wallet, or phone. What you forget is the thing you don't usually carry, on the day that isn't usual. Zobo is a checklist for before you head out. It tells you, in one line, only what belongs to that day, such as your passport, stove, and door lock. There is no account and there are no ads, and your data stays on your device.
+      Add your passport for a trip or an umbrella for a rainy day. Tap each item as you check it. If you have doubts at the station, look back at the time you checked it. No account or ads. Your data stays on your device.
     </p>
     <p class="about-note">* The mascot is Zobo, a baby elephant, because an elephant never forgets.</p>
   </div>

@@ -35,15 +35,18 @@
     document.addEventListener('auxclick', recordLink);
   }
 
+  // Decorative autoplay must not count as a viewer choosing a demo.
+  const isDemo = target => target instanceof HTMLVideoElement &&
+    !target.matches('[aria-hidden="true"]');
   const playing = new WeakSet();
   const finished = new WeakSet();
   document.addEventListener('playing', ({ target }) => {
-    if (!(target instanceof HTMLVideoElement) || playing.has(target)) return;
+    if (!isDemo(target) || playing.has(target)) return;
     playing.add(target);
     record('video_start');
   }, true);
   document.addEventListener('ended', ({ target }) => {
-    if (!(target instanceof HTMLVideoElement) || finished.has(target)) return;
+    if (!isDemo(target) || finished.has(target)) return;
     finished.add(target);
     record('video_complete');
   }, true);
