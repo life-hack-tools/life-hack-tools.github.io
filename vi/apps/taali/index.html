@@ -166,7 +166,6 @@
   <link rel="icon" href="/assets/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/taali/background-video.css">
   <link rel="stylesheet" href="/assets/taali/promo.css">
 </head>
 <body>
@@ -179,44 +178,30 @@
     </div>
   </div>
 
-  <div class="hero has-background">
-    <video class="hero-background" muted playsinline preload="metadata" poster="/assets/taali/background-vi-poster-wide.jpg" aria-hidden="true"></video>
+  <div class="hero taali-hero">
     <div class="hero-inner">
       <div class="hero-text">
         <img src="/assets/icon-taali.png" alt="Taali" class="hero-icon">
         <h1>Taali <span>Trình phát nhạc luyện tập</span></h1>
         <p class="tagline">Theo ý bạn, chứ không theo bài hát.</p>
-        <p class="subtitle">Trình phát cho buổi tập nhảy hay nhạc cụ, chỉ phát đoạn bạn muốn của mỗi bài, theo thứ tự bạn muốn.</p>
+        <p class="subtitle" id="intro-video-title">Chọn đoạn điệp khúc bằng “Từ đây” và “Đến đây”, rồi bật lặp một bài. Đổi thứ tự các bài để tạo liên khúc.</p>
         <div class="cta">
           <a href="/go/taali/app-store/" rel="nofollow"><img src="/assets/app-store-vi-vn.svg" alt="Tải trên App Store"></a>
           <a href="/go/taali/google-play/" rel="nofollow"><img src="/assets/google-play-vi.png" alt="Tải xuống trên Google Play"></a>
         </div>
-        <a class="taali-video-link" href="#intro-video">Xem video giới thiệu 19 giây</a>
       </div>
-    </div>
-    <div class="hero-media-controls">
-      <button type="button" data-pause="Tạm dừng video nền" data-replay="Xem lại" hidden>Phát video nền</button>
-      <p class="hero-media-credit">Hình ảnh: phim mở của Blender Foundation / Blender Studio (CC BY)</p>
+      <figure id="intro-video">
+        <figcaption id="intro-video-caption">19 giây · Phụ đề tiếng Việt · Video không tiếng có chữ tiếng Nhật</figcaption>
+        <video controls muted playsinline preload="none" width="1080" height="1920"
+               poster="/assets/taali/promo-su-poster.jpg"
+               aria-labelledby="intro-video-title" aria-describedby="intro-video-caption">
+          <source src="/assets/taali/promo-su-ja.mp4" type="video/mp4">
+          <track kind="subtitles" srclang="vi" label="Tiếng Việt" src="/assets/taali/promo-su-vi.vtt" default>
+        </video>
+        <button type="button" hidden>Xem lại</button>
+      </figure>
     </div>
   </div>
-
-  <!-- Intro Video -->
-  <section id="intro-video" class="section taali-video" aria-labelledby="intro-video-title">
-    <div>
-      <div class="section-title">Video</div>
-      <h2 id="intro-video-title">Không còn phải chờ<br>đoạn mở đầu dài.</h2>
-      <p>Chỉ cần chạm "Từ đây" và "Đến đây" để lặp đúng đoạn điệp khúc, hoặc nối nhiều bài thành liên khúc theo đúng thứ tự bạn muốn tập.</p>
-    </div>
-    <figure>
-      <figcaption id="intro-video-caption">19 giây · Phụ đề tiếng Việt · Video không tiếng có chữ tiếng Nhật</figcaption>
-      <video controls muted playsinline preload="none" width="1080" height="1920"
-             poster="/assets/taali/promo-su-poster.jpg"
-             aria-labelledby="intro-video-title" aria-describedby="intro-video-caption">
-        <source src="/assets/taali/promo-su-ja.mp4" type="video/mp4">
-        <track kind="subtitles" srclang="vi" label="Tiếng Việt" src="/assets/taali/promo-su-vi.vtt" default>
-      </video>
-    </figure>
-  </section>
 
   <div class="section fade-in">
     <div class="section-title">About</div>
@@ -329,6 +314,6 @@
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f34d6826bcce4460be24fcf34a27f4b7"}'></script><!-- End Cloudflare Web Analytics -->
 
 <script defer src="/assets/site-analytics.js"></script>
-  <script src="/assets/taali/background-video.js"></script>
+  <script defer src="/assets/taali/promo.js"></script>
 </body>
 </html>

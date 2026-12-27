@@ -166,7 +166,6 @@
   <link rel="icon" href="/assets/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/taali/background-video.css">
   <link rel="stylesheet" href="/assets/taali/promo.css">
 </head>
 <body>
@@ -179,43 +178,29 @@
     </div>
   </div>
 
-  <div class="hero has-background">
-    <video class="hero-background" muted playsinline preload="metadata" poster="/assets/taali/background-poster-wide.jpg" aria-hidden="true"></video>
+  <div class="hero taali-hero">
     <div class="hero-inner">
       <div class="hero-text">
         <img src="/assets/icon-taali.png" alt="Taali" class="hero-icon">
         <h1>Taali <span>区間ループ練習プレイヤー</span></h1>
         <p class="tagline"><span>曲の都合より、</span><wbr><span>こっちの都合。</span></p>
-        <p class="subtitle">ダンスや楽器の練習に。サビだけを繰り返したり、好きな順に並べてメドレーにしたりできます。</p>
+        <p class="subtitle" id="intro-video-title">サビを指定して、1曲ループで反復。<br>曲を並べてメドレーにも。</p>
         <div class="cta">
           <a href="/go/taali/app-store/" rel="nofollow"><img src="/assets/app-store-ja-jp.svg" alt="App Store でダウンロード"></a>
           <a href="/go/taali/google-play/" rel="nofollow"><img src="/assets/google-play-ja.png" alt="Google Play で手に入れよう"></a>
         </div>
-        <a class="taali-video-link" href="#intro-video">19秒の紹介動画を見る</a>
       </div>
-    </div>
-    <div class="hero-media-controls">
-      <button type="button" data-pause="背景動画を一時停止" data-replay="もう一度見る" hidden>背景動画を再生</button>
-      <p class="hero-media-credit">映像: Blender Foundation / Blender Studio のオープンムービー（CC BY）</p>
+      <figure id="intro-video">
+        <figcaption id="intro-video-caption">19秒・日本語・音声なし</figcaption>
+        <video controls muted playsinline preload="none" width="1080" height="1920"
+               poster="/assets/taali/promo-su-poster.jpg"
+               aria-labelledby="intro-video-title" aria-describedby="intro-video-caption">
+          <source src="/assets/taali/promo-su-ja.mp4" type="video/mp4">
+        </video>
+        <button type="button" hidden>もう一度見る</button>
+      </figure>
     </div>
   </div>
-
-  <!-- Intro Video -->
-  <section id="intro-video" class="section taali-video" aria-labelledby="intro-video-title">
-    <div>
-      <div class="section-title">Video</div>
-      <h2 id="intro-video-title">長い前奏は、<br>もう待たない。</h2>
-      <p>曲ごとに「ここから」「ここまで」を押すだけでサビをループ再生。数曲をつないで流したい順に並べ替えるメドレーも、そのまま練習に使えます。</p>
-    </div>
-    <figure>
-      <figcaption id="intro-video-caption">19秒・日本語・音声なし</figcaption>
-      <video controls muted playsinline preload="none" width="1080" height="1920"
-             poster="/assets/taali/promo-su-poster.jpg"
-             aria-labelledby="intro-video-title" aria-describedby="intro-video-caption">
-        <source src="/assets/taali/promo-su-ja.mp4" type="video/mp4">
-      </video>
-    </figure>
-  </section>
 
   <div class="section fade-in">
     <div class="section-title">About</div>
@@ -329,6 +314,6 @@
 <!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f34d6826bcce4460be24fcf34a27f4b7"}'></script><!-- End Cloudflare Web Analytics -->
 
 <script defer src="/assets/site-analytics.js"></script>
-  <script src="/assets/taali/background-video.js"></script>
+  <script defer src="/assets/taali/promo.js"></script>
 </body>
 </html>
